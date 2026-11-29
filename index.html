@@ -1,0 +1,776 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پرچمداران خیابان</title><meta name="theme-color" content="#10233a"><meta name="description" content="سامانهٔ نوبت‌دهی رویداد ملی پرچمداران خیابان؛ قرار پرچم سمنان. نوبت پرچمداری خود را ثبت کنید."><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="پرچمداران خیابان | قرار پرچم سمنان"><meta property="og:description" content="نوبت پرچمداری خود را ثبت کنید و پرچم ایران را برافراشته نگه داریم."><meta property="og:image" content="https://jebhe-semnan.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap"><style>
+*{box-sizing:border-box}
+:root{
+ --night:#10233a;--night-2:#18324f;--gold:#e9b949;--green:#1f7a4d;--red:#c8102e;
+ --bg:#f2f4f1;--panel:#ffffff;--text:#14212e;--muted:#55636f;--line:#d4dad6;--soft:#e8efe9;
+ --action:#1f7a4d;--on:#ffffff;--danger:#b3261e;--focus:#e9b949;color-scheme:light}
+:root[data-theme=dark]{
+ --bg:#0b1726;--panel:#13243a;--text:#e8eef4;--muted:#9fb0bf;--line:#2b4260;--soft:#1a3049;
+ --action:#5fd39b;--on:#0b2416;--danger:#ff9c94;color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+body::before{content:"";display:block;height:5px;background:linear-gradient(to left,var(--green) 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.display{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;letter-spacing:0}
+
+header,main,footer{width:min(1180px,94%);margin-inline:auto}
+header{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+.brand{margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand b{display:block;font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:clamp(21px,2.6vw,28px);color:var(--text)}
+.brand small{color:var(--muted);font-size:13px}
+.iran{width:46px;height:auto;border-radius:3px;box-shadow:0 1px 3px #0003}
+
+button,input,select,textarea{font:inherit;border-radius:12px}
+button{cursor:pointer;min-height:46px;padding:8px 18px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600;line-height:1.5;transition:background-color .15s,border-color .15s,color .15s}
+button.primary,#account{background:var(--action);border-color:var(--action);color:var(--on)}
+button.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,var(--line))}
+button.ghost{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:5px;padding-inline:6px}
+button:disabled{opacity:.55;cursor:default}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--action)}button.primary:not(:disabled):hover,#account:hover{filter:brightness(1.08)}}
+#theme{width:46px;padding:0;display:grid;place-items:center;border-radius:50%}
+#theme svg{width:21px;height:21px;grid-area:1/1;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun,[data-theme=dark] #theme .moon{display:none}[data-theme=dark] #theme .sun{display:block}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0;margin-block:18px 40px;border-radius:28px;overflow:hidden;background:var(--panel);box-shadow:0 1px 0 var(--line),0 24px 60px -28px #10233a55}
+
+/* پوستر: آسمان شب + نوار پرچم */
+.poster{position:relative;background:var(--night);color:#eef3f8;display:flex;flex-direction:column}
+.poster::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:8px;background:linear-gradient(var(--green) 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.hero{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 12%}
+.caption{position:relative;padding:28px clamp(22px,3.4vw,44px) 36px;background:linear-gradient(var(--night-2),var(--night) 140px)}
+.caption small{display:block;color:var(--gold);font-weight:700;font-size:15px}
+.caption h1{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:clamp(46px,6vw,78px);line-height:1.15;margin:6px 0 18px;color:#fff}
+.intro p{margin:0 0 12px;max-width:62ch;font-size:15.5px;line-height:2.05;color:#d9e3ec;text-align:justify}
+.intro p.basmala{text-align:center;color:var(--gold);font-weight:700;max-width:none}
+.intro p:last-child{color:#fff;font-weight:700;text-align:start}
+
+/* کارت اصلی */
+.card{min-width:0;padding:clamp(22px,3.6vw,48px)}
+h2{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.35;margin:0 0 18px}
+h3{font-size:18px;margin:28px 0 10px}
+.card p{white-space:pre-line;margin:8px 0}
+.note{color:var(--muted);font-size:14px}
+label{display:block;margin:14px 0;font-weight:600;font-size:15px}
+input,select,textarea{display:block;margin-top:6px;padding:10px 14px;width:100%;min-height:48px;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+input:focus,select:focus,textarea:focus{border-color:var(--action)}
+textarea{min-height:120px;resize:vertical;line-height:1.9}
+input[type=tel],input[type=password],.ltr{direction:ltr;text-align:right}
+form button{width:100%;margin-top:14px}
+form button:last-child{background:var(--action);border-color:var(--action);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#box>button{margin:6px 0 0 8px}
+.pickers{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.pickers label{margin:0}
+
+/* نوار ساعت‌های شب */
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;margin:16px 0}
+.choices>button{min-width:0;padding:10px 4px;font-variant-numeric:tabular-nums;font-size:17px;direction:ltr;border-radius:10px}
+.choices>button[aria-pressed=true]{background:var(--action);border-color:var(--action);color:var(--on)}
+.choices>button.taken{text-decoration:line-through;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 9px);opacity:1}
+.choices>p,.choices>button.primary{grid-column:1/-1}
+.choices>p:empty{display:none}
+.choices>p{margin:4px 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 18px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:10px 10px 0 0;background:transparent;white-space:nowrap;color:var(--muted)}
+.tabs button[aria-pressed=true]{color:var(--text);box-shadow:inset 0 -3px 0 var(--action)}
+.who{color:var(--muted);font-size:14px;margin:0}
+
+#msg:empty{display:none}
+#msg{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--soft);border-inline-start:4px solid var(--action)}
+#msg.err{border-color:var(--danger)}
+
+.remember{display:flex;align-items:center;gap:10px;font-weight:500}.remember input{width:20px;min-height:20px;margin:0;accent-color:var(--action)}
+summary{cursor:pointer;padding:12px 0;font-weight:700}
+details{border-bottom:1px solid var(--line);margin-block:8px}
+.dayGroup{margin-block:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dayGroup h4{margin:0;padding:10px 16px;background:var(--soft);font-size:15px}
+.dayGroup article{padding:14px 16px}
+.dayGroup article+article{border-top:1px solid var(--line)}
+.dayGroup article p{margin:2px 0 8px;direction:ltr;text-align:right;color:var(--muted)}
+.dayGroup article button{margin:4px 0 0 6px;min-height:40px;padding:6px 14px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.stats article{padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stats article:first-child{background:var(--night);color:#fff}
+.stats article:first-child strong{color:var(--gold);letter-spacing:.12em}
+.stats strong{display:block;font-size:26px;line-height:1.35;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:inherit;opacity:.8}
+
+.board{margin-block:22px;padding:6px 18px 14px;border-radius:16px;background:var(--soft)}
+.board h3{margin-top:12px}
+.board ol{margin:0;padding:0;list-style:none}
+.board li{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:center;padding:7px 0;font-variant-numeric:tabular-nums}
+.board li+li{border-top:1px dashed var(--line)}
+.board li b{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--panel);font-size:14px}
+.board li:first-child b{background:var(--gold);color:#3a2a00}
+.board li.me{font-weight:800;color:var(--action)}
+.board p{font-size:13.5px;color:var(--muted)}
+.booking{padding:12px 0;border-bottom:1px solid var(--line)}
+.booking p{margin:2px 0}
+
+footer{padding:0 0 32px;text-align:center;white-space:pre-line;color:var(--muted);font-size:14px}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:fit-content;max-width:90%;padding:12px 22px;border-radius:14px;background:var(--night);color:#fff;font-weight:600;box-shadow:0 10px 30px #0005;border-inline-start:5px solid #5fd39b;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+#toast.err{border-color:#ff7a70}
+#toast.show{opacity:1;transform:none}
+
+@media(max-width:820px){
+ main{grid-template-columns:1fr;border-radius:22px;margin-top:8px}
+ .poster::after{inset-block:auto 0;inset-inline:0;width:auto;height:6px;background:linear-gradient(to left,var(--green) 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+ .hero{aspect-ratio:16/10}
+ .caption{padding:20px 18px 28px}
+ .card{padding:22px 16px}
+ .logo{width:50px;height:50px}.iran{width:36px}
+ header{gap:10px}.brand small{display:none}
+ #account{padding-inline:14px}
+ .pickers{grid-template-columns:1fr}
+}
+
+.hero{aspect-ratio:auto;height:auto;object-fit:contain;-webkit-mask-image:linear-gradient(#000 58%,transparent 97%);mask-image:linear-gradient(#000 58%,transparent 97%)}
+.caption{margin-top:-30%;background:linear-gradient(transparent,var(--night) 120px);padding-top:110px}
+
+/* ---- موبایل‌محور ---- */
+.toBook{display:none}
+.more{display:none}
+.nights{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;margin:6px -2px 4px;scrollbar-width:thin}
+.nights button{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:0;min-width:66px;padding:8px 6px;line-height:1.35;border-radius:14px}
+.nights button small{font-size:12px;font-weight:500;color:inherit;opacity:.8}
+.nights button strong{font-size:22px;font-variant-numeric:tabular-nums}
+.nights button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.nights button[aria-pressed=true] small{color:var(--gold);opacity:1}
+.nights button.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--action);margin-top:3px}
+.nights button:not(.has){color:var(--muted)}
+.monthRow{display:flex;align-items:center;gap:10px}
+.monthRow select{width:auto;min-width:150px;margin:0}
+.dayTitle{font-weight:700;margin:6px 0 0}
+.dock{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;margin:18px -4px 0;padding:12px 4px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.dock span{flex:1;font-size:14px;line-height:1.6}
+.dock span b{font-size:17px}
+.dock button{flex:none;min-width:140px}
+.picked{margin:6px 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.pass{position:relative;margin:6px 0 16px;padding:20px 22px;border-radius:20px;background:var(--night);color:#fff;overflow:hidden}
+.pass::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:7px;background:linear-gradient(var(--green) 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.pass .hello{margin:0;color:#c9d6e2;font-size:15px}
+.pass .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.pass .grid div{display:grid}
+.pass .grid small{color:#c9d6e2;font-size:13px}
+.pass .code{font-size:clamp(40px,11vw,54px);line-height:1.1;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.06em;direction:ltr;text-align:right}
+.pass .rank{font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+.pass .rank small{font-size:15px;font-weight:500}
+.pass .tip{margin:12px 0 0;font-size:13.5px;color:#c9d6e2}
+.pass .nextUp{margin:12px 0 0;padding-top:12px;border-top:1px solid #ffffff26;font-size:14.5px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.mini div{padding:10px 12px;border:1px solid var(--line);border-radius:14px;display:grid}
+.mini strong{font-size:22px;font-variant-numeric:tabular-nums}
+.mini small{font-size:12.5px;color:var(--muted)}
+.board li.me b{background:var(--action);color:var(--on)}
+.board .gap{text-align:center;color:var(--muted);padding:0}
+@media(max-width:820px){
+ body{font-size:16px}
+ header{padding:10px 0;position:sticky;top:0;z-index:8;background:var(--bg);width:100%;padding-inline:3%;}
+ body::before{position:sticky;top:0;z-index:9}
+ .brand b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #account{white-space:nowrap;min-height:42px;padding:6px 14px}
+ #theme{width:42px;min-height:42px}
+ .card{scroll-margin-top:76px}
+ body.in .poster,body[data-route=admin] .poster{display:none}
+ main{width:100%;border-radius:0;margin:0;box-shadow:none}
+ .hero{aspect-ratio:auto}
+ .caption{margin-top:-34%;padding-top:90px}
+ .caption{padding:18px 18px 22px}
+ .caption h1{font-size:46px;margin:2px 0 10px}
+ .intro p{font-size:15px;line-height:2;text-align:right}
+ .intro:not(.open) p:nth-child(n+3){display:none}
+ .more{display:inline-block;color:var(--gold);border-color:#ffffff40;background:transparent;min-height:40px;padding:4px 14px;margin:2px 0 0}
+ .toBook{display:block;width:100%;margin-top:16px;background:var(--gold);border-color:var(--gold);color:#2a1f00;font-size:17px;min-height:52px}
+ .card{padding:22px 16px 8px}
+ h2{font-size:28px}
+ .choices{grid-template-columns:repeat(3,1fr);gap:8px}
+ .choices>button{min-height:56px;font-size:19px}
+ .dock{margin-inline:-16px;padding-inline:16px;box-shadow:0 -8px 20px -12px #0003}
+ .dock button{min-width:120px}
+ #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+ footer{width:92%;padding-top:20px}
+ .dayGroup article button{min-height:44px}
+}
+
+.brand{cursor:pointer;border-radius:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 6px;border-radius:14px;background:var(--soft)}
+.seg button{border:0;background:transparent;min-height:42px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--text);box-shadow:0 1px 3px #0002}
+.blocks{margin:10px 0;padding:0;list-style:none}
+.blocks li{padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:8px;font-weight:600}
+.blocks li small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+#boardBtn{width:46px;padding:0;display:grid;place-items:center;border-radius:50%}
+#boardBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:18px 0 10px;text-align:center}
+.podium div{display:grid;justify-items:center;gap:4px}
+.podium .medal{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-weight:800;font-size:22px;color:#2a1f00;background:#cfd6dd;box-shadow:inset 0 -4px 0 #0002}
+.podium .p1 .medal{width:64px;height:64px;font-size:28px;background:var(--gold)}
+.podium .p3 .medal{background:#d9a26b}
+.podium .code{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.podium .hrs{font-size:13px;color:var(--muted)}
+.podium .step{width:100%;border-radius:12px 12px 0 0;background:var(--night);color:var(--gold);font-weight:800;display:grid;place-items:center}
+.podium .p1 .step{height:86px}.podium .p2 .step{height:60px}.podium .p3 .step{height:44px}
+.podium .me .code{color:var(--action)}
+.lb{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:2.6em 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;font-variant-numeric:tabular-nums}
+.lb li:nth-child(odd){background:var(--soft)}
+.lb li b{font-size:17px;text-align:center}
+.lb li .bar{grid-column:2/3;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.lb li .bar i{display:block;height:100%;background:var(--action)}
+.lb li.me{outline:2px solid var(--action);background:color-mix(in srgb,var(--action) 12%,var(--panel))}
+.mybar{position:sticky;bottom:0;margin:14px -4px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--night);color:#fff;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;font-weight:700}
+.mybar span:last-child{color:var(--gold)}
+.ulist article{padding:12px 0;border-bottom:1px solid var(--line)}
+.ulist article p{margin:0}
+.ulist .meta{color:var(--muted);font-size:14px;direction:rtl}
+@media(max-width:480px){.iran{display:none}.logo{width:44px;height:44px}header{gap:8px}#boardBtn,#theme{width:40px;min-height:40px}.brand b{font-size:18px}}
+
+.linkish{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--action);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presets button{min-height:40px;padding:6px 14px;border-radius:999px}
+.presets button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.range{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.range label{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0}
+.kpis div{padding:12px 14px;border:1px solid var(--line);border-radius:14px;display:grid}
+.kpis strong{font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+.kpis small{color:var(--muted);font-size:13px}
+.chart{margin:10px 0 18px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.c-fill{--c:#1f7a4d}.c-empty{--c:#e0a630}
+[data-theme=dark] .c-fill{--c:#5fd39b}[data-theme=dark] .c-empty{--c:#e9b949}
+.legend i{background:var(--c)}
+.hbar{display:grid;grid-template-columns:7.5em 1fr 4.2em;gap:10px;align-items:center;padding:3px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.hbar .track{display:flex;gap:2px;height:18px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.hbar .track span{display:block;height:100%;background:var(--c)}
+.hbar .track span:first-child{border-radius:0 4px 4px 0}
+.hbar:hover{background:var(--soft);border-radius:6px}
+.hbar b{font-weight:600;text-align:left;direction:ltr}
+.vbars{display:flex;align-items:flex-end;gap:2px;height:120px;padding-top:8px;border-bottom:1px solid var(--line)}
+.vbars span{flex:1;min-width:3px;background:var(--c);border-radius:4px 4px 0 0;position:relative}
+.vbars span:hover{outline:2px solid var(--text)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th{color:var(--muted);font-weight:600;font-size:13px}
+.tblwrap{overflow-x:auto}
+@media(max-width:480px){.brand b{white-space:normal;overflow:visible;text-overflow:clip;font-size:17px;line-height:1.25}#account{font-size:14px;padding:6px 10px;min-height:40px}header{gap:6px}.logo{width:40px;height:40px}#boardBtn,#theme{width:38px;min-height:38px}#boardBtn svg,#theme svg{width:19px;height:19px}}
+@media print{header,footer,.poster,.tabs,.presets,.range,.noprint,#toast,body::before{display:none!important}main{display:block;box-shadow:none}.card{padding:0}body{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-route="public"><script>document.body.dataset.route=new URLSearchParams(location.search).get("page")==="admin"?"admin":"public";window.BOOT={"hours":["20:00","05:00"],"texts":{"org":"پرچمداران خیابان","kicker":"قرار پرچم - سمنان","title":"پرچم افتخار","intro":"«به نام آفریدگار آسمان و زمین»\nپرچم، تنها تکه‌ای از پارچه نیست؛ رگ‌برگِ تاریخِ یک ملت است که با خونِ بهترین فرزندان این خاک، بر بامِ شرافت و آزادگی گره خورده است. پرچم ایران، نمادِ استواری دماوند، تپشِ قلبِ میلیون‌ها ایرانی عاشق، و نشانِ اقتدار و سربلندی کشوری است که از دلِ طوفان‌ها، با قامتی راست و استوار عبور کرده است.\nامروز، برافراشته نگه داشتن این درفش کاویانی، تنها یک وظیفه نیست؛ عهدی است میانِ نسل امروز و آرمان‌های بلند این سرزمین. هر ایرانی، به سهمِ خود، یک «پرچمدار» است؛ پرچمدارِ امید، همبستگی و ایستادگی.\nبا ورود به سامانه نوبت‌دهی «رویداد ملی پرچمداران خیابان»، سهم و نوبت خود را برای تجدید این عهد ماندگار ثبت کنید تا دست در دست هم، پرچم پرافتخار ایران اسلامی را همواره بر فراز آسمان این مرز و بوم برافراشته نگه داریم.\nبرای ثبت اطلاعات و دریافت نوبت، لطفاً فرم زیر را تکمیل نمایید:","calendarTitle":"تقویم نوبت‌ها","hoursNote":"ساعت‌های آزاد به وقت سمنان","footer":""}};</script><header><img class="logo" alt="نشان برگزارکننده" src="logo.webp"><div class="brand" id="home" role="link" tabindex="0" title="صفحهٔ اصلی"><b id="orgName">پرچمداران خیابان</b><small id="orgSub">قرار پرچم - سمنان</small></div><button id="account" type="button" hidden>ورود / ثبت‌نام</button><button id="boardBtn" type="button" aria-label="جدول رتبه‌ها" title="جدول رتبه‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="theme" type="button" aria-label="تغییر حالت نمایش"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><img class="iran" alt="پرچم ایران" src="iran.svg"></header><main><aside class="poster"><img class="hero" alt="پرچم در دست مردم سمنان" src="hero.jpg"><div class="caption"><small id="kicker">قرار پرچم - سمنان</small><h1 id="title">پرچم افتخار</h1><div id="intro" class="intro"></div><button type="button" class="more" id="more" aria-expanded="false">ادامهٔ متن</button><button type="button" class="toBook" id="toBook">انتخاب نوبت</button></div></aside><div class="card"><section id="box"></section><p id="msg" role="status"></p></div></main><footer id="footer"></footer><div id="toast" role="status" aria-live="polite"></div><script>
+const themeButton=document.getElementById('theme');
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ const label=theme==='dark'?'تغییر به حالت روشن':'تغییر به حالت تیره';
+ themeButton.setAttribute('aria-label',label);themeButton.title=label;
+}
+let initialTheme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+try{initialTheme=localStorage.getItem('parcham-theme')||initialTheme}catch{}
+applyTheme(initialTheme);
+themeButton.onclick=()=>{const s=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(s);try{localStorage.setItem('parcham-theme',s)}catch{}};
+
+const isAdminPage=document.body.dataset.route==='admin';
+document.getElementById('more').onclick=e=>{const o=document.getElementById('intro').classList.toggle('open');e.target.setAttribute('aria-expanded',String(o));e.target.textContent=o?'بستن متن':'ادامهٔ متن'};
+document.getElementById('toBook').onclick=()=>document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'});
+let token='',mobile='',me='',cfg=(window.BOOT&&window.BOOT.texts)?window.BOOT:{hours:['20:00','05:00'],texts:{org:'پرچمداران خیابان',kicker:'قرار پرچم - سمنان',title:'پرچم افتخار',intro:'',calendarTitle:'تقویم نوبت‌ها',hoursNote:'ساعت‌های آزاد به وقت سمنان',footer:''}};
+const toEn=s=>String(s==null?'':s).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
+const el=id=>document.getElementById(id);
+let toastTimer;
+function toast(text,bad){const t=el('toast');t.textContent=(bad?'⚠ ':'✓ ')+text;t.classList.toggle('err',!!bad);t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),bad?6000:3500)}
+function notify(text){el('msg').classList.remove('err');el('msg').textContent=text;toast(text)}
+const fa=n=>Number(n).toLocaleString('en-US');
+const showErr=e=>{const m=String((e&&e.message)||e).replace(/^(Exception|Error|ScriptError):\s*/,'');el('msg').classList.add('err');el('msg').textContent=m;toast(m,true)};
+let firstView=true;
+function view(html){el('msg').textContent='';el('msg').classList.remove('err');el('box').innerHTML=html;const top=el('box').getBoundingClientRect().top;if(!firstView&&(top<0||top>innerHeight*.6))document.querySelector('.card').scrollIntoView({block:'start'})}
+// روی Apps Script از google.script.run و روی GitHub Pages از API (doPost) استفاده می‌شود
+const API_URL='https://script.google.com/macros/s/AKfycbzIo4UmvU1tAWtJv_LWCjwFcRhmmlkhnLH_OhgpLQH6ary5MD0MtnYZnScoDeHq-Ro1/exec';
+function rawCall(name,args){
+ if(window.google&&google.script&&google.script.run)return new Promise((ok,bad)=>google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[name](...args));
+ return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:name,args}),redirect:'follow'})
+  .then(r=>{if(!r.ok)throw Error('ارتباط با سرور برقرار نشد. چند لحظه بعد دوباره تلاش کنید.');return r.json()},()=>{throw Error('ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.')})
+  .then(j=>{if(!j||!j.ok)throw Error((j&&j.error)||'خطای سرور');return j.data})
+}
+function call(name,...args){return rawCall(name,args).catch(e=>{if(!isAdminPage&&/دوباره وارد شوید/.test(String(e&&e.message||e)))forgetUser();throw e})}
+const USER_KEY='parcham-user';
+function keepUser(){try{localStorage.setItem(USER_KEY,token)}catch(e){}}
+function forgetUser(){token='';try{localStorage.removeItem(USER_KEY)}catch(e){}document.body.classList.remove('in');const a=document.getElementById('account');if(a)a.textContent='ورود / ثبت‌نام'}
+function wireForm(f,fn){f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;el('msg').classList.remove('err');el('msg').textContent='در حال پردازش…';try{await fn()}catch(err){showErr(err)}finally{b.disabled=false}}}
+function form(title,fields,button,fn){view('<h2>'+title+'</h2><form>'+fields+'<button>'+button+'</button></form>');wireForm(document.querySelector('form'),fn)}
+function addForm(parent,fields,button,fn){const f=document.createElement('form');f.innerHTML=fields+'<button>'+button+'</button>';parent.append(f);wireForm(f,fn);return f}
+function field(id,label,type='text'){return '<label>'+label+'<input required id="'+id+'" type="'+type+'"></label>'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function action(parent,label,handler,kind){
+ const button=document.createElement('button');button.type='button';button.textContent=label;
+ if(kind)button.classList.add(kind);
+ button.onclick=async()=>{button.disabled=true;try{await handler()}catch(e){showErr(e)}finally{button.disabled=false}};
+ parent.append(button);return button
+}
+function line(parent,text,tag='p'){const p=document.createElement(tag);p.textContent=text;parent.append(p);return p}
+
+function applyTexts(){
+ const t=cfg.texts||{};
+ el('orgName').textContent=t.org||'';el('orgSub').textContent=t.kicker||'';el('kicker').textContent=t.kicker||'';el('title').textContent=t.title||'';
+ const intro=el('intro');intro.replaceChildren();
+ const parts=isAdminPage?['مشاهدهٔ نوبت‌ها و مدیریت سایت']:String(t.intro||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ el('more').hidden=parts.length<3;el('toBook').hidden=isAdminPage;
+ parts.forEach((x,i)=>{const p=document.createElement('p');p.textContent=x;if(i===0&&/^«?\s*(به نام|بسم)/.test(x))p.className='basmala';intro.append(p)});
+ el('footer').textContent=t.footer||'';document.title=(t.org||t.title||'قرار پرچم')+' | '+(t.title||'');
+}
+async function loadConfig(){try{const c=await call('config');cfg={hours:c.hours,texts:Object.assign({},cfg.texts,c.texts)}}catch(e){}applyTexts()}
+
+/* ---------- زمان‌ها (نوبت‌های یک‌ساعته؛ ساعت‌های بعد از نیمه‌شب به شب قبل تعلق دارند) ---------- */
+function date(s){const d=new Date(s.slice(0,10)+'T12:00:00+03:30'),f=k=>new Intl.DateTimeFormat('fa-IR-u-nu-latn',Object.assign({timeZone:'Asia/Tehran'},k)).format(d);return f({weekday:'long'})+' '+f({day:'numeric'})+' '+f({month:'long'})+' سال '+f({year:'numeric'})}
+const when=s=>date(s)+'، ساعت '+s.slice(11);
+function after(s,n){return new Date(Date.parse(s.replace(' ','T')+':00Z')+3600000*n).toISOString().slice(0,16).replace('T',' ')}
+function nightOf(s){const h=cfg.hours;if(h[0]>h[1]&&s.slice(11)<h[1])return after(s.slice(0,10)+' 00:00',-24).slice(0,10);return s.slice(0,10)}
+function rangeText(s,n){return when(s)+' تا '+after(s,n).slice(11)}
+function maxHours(s,free){const open=new Set(free),night=nightOf(s);let n=0;while(n<24){const p=after(s,n);if(!open.has(p)||nightOf(p)!==night)break;n++}return n}
+const hourOptions=()=>Array.from({length:24},(_,n)=>String(n).padStart(2,'0')+':00');
+
+
+function blocksOf(list){const out=[];for(const s of [...list].sort()){const b=out[out.length-1];if(b&&after(b.s,b.n)===s&&nightOf(b.s)===nightOf(s))b.n++;else out.push({s,n:1})}return out}
+function blocksList(parent,list){const ul=document.createElement('ul');ul.className='blocks';for(const b of blocksOf(list)){const li=document.createElement('li');li.textContent='ساعت '+b.s.slice(11)+' تا '+after(b.s,b.n).slice(11)+' ('+fa(b.n)+' ساعت)';const sm=document.createElement('small');sm.textContent='شب '+date(nightOf(b.s));li.prepend(sm);ul.append(li)}parent.append(ul);return ul}
+function goHome(){scrollTo({top:0});if(isAdminPage){if(token)manager().catch(showErr);else admin()}else{editing='';pending='';calendar().catch(showErr)}}
+/* ---------- ورود کاربر ---------- */
+let resendTimer,resendDeadline=0;
+async function requestCode(number){
+ const delivery=await call('sendCode',number);
+ mobile=number;
+ otp(delivery.retryAfter);
+ if(!delivery.confirmed)el('msg').textContent=delivery.waiting
+   ? 'کد قبلی را وارد کنید یا تا پایان شمارش معکوس صبر کنید.'
+   : 'اگر کد به دستتان رسیده همین‌جا وارد کنید.';
+}
+let loginMode='phone';
+function login(mode){
+ if(mode)loginMode=mode;
+ if(loginMode==='user'){
+  form('ورود / ثبت‌نام','<label>نام کاربری<input required id="lu" class="ltr" autocomplete="username"></label>'+field('lp','رمز عبور','password'),'ورود',async()=>{const r=await call('userLogin',el('lu').value,el('lp').value);token=r.token;await signedIn()});
+  el('lp').autocomplete='current-password';
+ }else{
+  form('ورود / ثبت‌نام',field('p','شماره همراه','tel'),'ورود / ثبت‌نام',async()=>{await requestCode(toEn(el('p').value).trim())});
+  el('p').placeholder='09xxxxxxxxx';el('p').autocomplete='tel';el('p').value=mobile;
+ }
+ const seg=document.createElement('div');seg.className='seg';
+ for(const [k,t] of [['phone','با شماره همراه'],['user','با نام کاربری و رمز']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(k===loginMode));b.onclick=()=>login(k);seg.append(b)}
+ el('box').insertBefore(seg,el('box').querySelector('form'));
+ if(loginMode==='user'){const b=document.createElement('button');b.type='button';b.className='linkish';b.textContent='نام کاربری ندارید؟ ثبت‌نام';b.onclick=()=>login('phone');el('box').querySelector('form').after(b)}
+ else line(el('box'),'ثبت‌نام و ورود با همین شماره انجام می‌شود؛ کد تأیید برایتان پیامک می‌شود.').className='note';
+ if(pending&&pending.length){line(el('box'),'ساعت‌های انتخابی شما','h3');blocksList(el('box'),pending);action(el('box'),'بازگشت به انتخاب ساعت',()=>calendar(null,pending))}
+ if(mobile&&loginMode==='phone')action(el('box'),'بازگشت به ورود کد',()=>otp(Math.max(0,Math.ceil((resendDeadline-Date.now())/1000))),'ghost');
+}
+function otp(retryAfter){
+ form('تأیید شماره همراه',field('c','کد شش‌رقمی پیامک‌شده'),'ورود',async()=>{
+   const r=await call('verify',mobile,toEn(el('c').value).trim());
+   token=r.token;if(r.known)await signedIn();else profile()
+ });
+ el('c').autocomplete='one-time-code';el('c').inputMode='numeric';el('c').classList.add('ltr');el('c').focus();
+ line(el('box'),'کد به شمارهٔ '+mobile+' پیامک شد.').className='note';
+ const resend=action(el('box'),'ارسال مجدد کد',()=>requestCode(mobile));
+ action(el('box'),'تغییر شماره',()=>login());
+ const deadline=resendDeadline=Date.now()+1000*retryAfter;
+ const update=()=>{
+   const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+   resend.disabled=left>0;
+   resend.textContent=left?'ارسال مجدد تا '+left.toLocaleString('fa-IR')+' ثانیه دیگر':'ارسال مجدد کد';
+   if(!left||!resend.isConnected)clearInterval(resendTimer);
+ };
+ clearInterval(resendTimer);
+ resendTimer=setInterval(update,250);
+ update();
+}
+function profile(){form('تکمیل ثبت‌نام',field('a','نام')+field('b','نام خانوادگی')+'<details><summary>ساخت نام کاربری و رمز برای ورود بدون پیامک (اختیاری)</summary><label>نام کاربری (انگلیسی)<input id="nu2" class="ltr" autocomplete="username"></label><label>رمز عبور (حداقل ۶ نویسه)<input id="np2" type="password" autocomplete="new-password"></label></details>','ثبت و ادامه',async()=>{await call('saveName',token,el('a').value,el('b').value);if(el('nu2').value.trim())await call('setMyLogin',token,el('nu2').value,el('np2').value);await signedIn()})}
+let pending='',editing='',blocks=1;
+async function signedIn(){keepUser();document.body.classList.add('in');el('account').textContent='پنل من';if(pending)confirmSlot();else await panel()}
+function showHours(stamps){return blocksOf(stamps).map(b=>rangeText(b.s,b.n)).join('\n')}
+function targetText(target,count){return target.startsWith('[')?showHours(JSON.parse(target)):rangeText(target,count)}
+function confirmSlot(managed=null){
+ view('<h2>تأیید ساعت‌ها</h2>');
+ line(el('box'),'شما باید در این بازه‌ها حاضر باشید:').className='note';
+ blocksList(el('box'),pending);
+ action(el('box'),'تأیید و ثبت نهایی',async()=>{const ed=editing;
+  if(managed){await call('editBooking',token,managed.start,managed.phone,managed.count,pending);pending='';await manager()}
+  else if(editing){await call('changeBooking',token,editing,pending);editing='';await panel()}
+  else{await call('reserveSelected',token,pending);await panel()}
+  notify(managed?'تغییر نوبت ذخیره شد.':ed?'نوبت شما تغییر کرد.':'نوبت شما ثبت شد.');
+ },'primary');
+ action(el('box'),'بازگشت به انتخاب ساعت',()=>calendar(managed,pending))
+}
+async function calendar(managed=null,previous=null){
+ const selected=new Set(previous||[]);pending='';
+ const info=managed?await call('adminEditSlots',token,managed.start):await call('slotsInfo',token,editing),free=info.free,taken=new Set(info.taken);
+ view('<h2></h2>');el('box').firstChild.textContent=managed?'ویرایش نوبت '+managed.name:editing?'تغییر نوبت':(cfg.texts.calendarTitle||'تقویم نوبت‌ها');
+ const fmt=(d,k)=>new Intl.DateTimeFormat('fa-IR-u-nu-latn',Object.assign({timeZone:'Asia/Tehran'},k)).format(new Date(d+'T12:00:00+03:30'));
+ const monthName=d=>fmt(d,{month:'long'})+' '+fmt(d,{year:'numeric'});
+ const all=free.concat(info.taken),openNights=new Set(free.map(nightOf));
+ const nights=[...new Set(all.map(nightOf))].sort();
+ const groups=new Map();for(const n of nights){const k=monthName(n);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(n)}
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ let night=managed?nightOf(managed.start):previous&&previous.length?nightOf(previous[0]):(nights.find(n=>n>=today&&openNights.has(n))||nights[0]||today);
+ if(!nights.length){line(el('box'),'فعلاً ساعتی برای رزرو باز نیست.');return}
+ const monthRow=document.createElement('label');monthRow.className='monthRow';monthRow.textContent='ماه';
+ const month=document.createElement('select');for(const k of groups.keys())month.add(new Option(k,k));monthRow.append(month);
+ if(groups.size>1)el('box').append(monthRow);
+ const strip=document.createElement('div');strip.className='nights';strip.setAttribute('role','group');strip.setAttribute('aria-label','انتخاب شب');el('box').append(strip);
+ const dayTitle=line(el('box'),'');dayTitle.className='dayTitle';
+ line(el('box'),(cfg.texts.hoursNote||'')+' · ساعت‌های بعد از نیمه‌شب جزو همان شب‌اند. خط‌خورده‌ها پر شده‌اند.').className='note';
+ const times=document.createElement('div');times.className='choices';el('box').append(times);
+ const dock=document.createElement('div');dock.className='dock';const sum=document.createElement('span');dock.append(sum);
+ const submit=action(dock,managed||editing?'ذخیرهٔ تغییر':'ادامه',async()=>{
+  pending=[...selected].sort();
+  if(token)confirmSlot(managed);else login();
+ },'primary');
+ function update(){
+  for(const b of times.querySelectorAll('button[data-s]'))b.setAttribute('aria-pressed',String(selected.has(b.dataset.s)));
+  submit.disabled=!selected.size;
+  sum.replaceChildren();
+  if(!selected.size){sum.textContent='ساعت مورد نظر را بزنید';return}
+  const b=document.createElement('b');b.textContent=fa(selected.size)+' ساعت';sum.append(b,document.createElement('br'));
+  const bl=blocksOf(selected),multi=new Set(bl.map(x=>nightOf(x.s))).size>1;sum.append(bl.map(x=>(multi?date(nightOf(x.s)).split(' سال')[0]+'، ':'')+'ساعت '+x.s.slice(11)+' تا '+after(x.s,x.n).slice(11)).join(' · '));
+ }
+ function drawStrip(){
+  strip.replaceChildren();
+  for(const n of groups.get(month.value)){
+   const b=document.createElement('button');b.type='button';b.dataset.n=n;
+   const w=document.createElement('small');w.textContent=fmt(n,{weekday:'long'});const d=document.createElement('strong');d.textContent=fmt(n,{day:'numeric'});
+   b.append(w,d);if(openNights.has(n))b.classList.add('has');b.setAttribute('aria-pressed',String(n===night));
+   b.setAttribute('aria-label',date(n));b.onclick=()=>{night=n;drawStrip();draw()};strip.append(b);
+  }
+  const cur=strip.querySelector('[aria-pressed=true]');if(cur)strip.scrollLeft+=cur.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-cur.offsetWidth)/2;
+ }
+ function draw(){
+  dayTitle.textContent='شب '+date(night);
+  times.replaceChildren();
+  const choices=all.filter(v=>nightOf(v)===night).sort();
+  if(!choices.length)line(times,'برای این شب ساعتی موجود نیست؛ شب دیگری را انتخاب کنید.');
+  for(const s of choices){
+   const b=document.createElement('button');b.type='button';b.textContent=s.slice(11);
+   if(taken.has(s)){b.disabled=true;b.className='taken';b.setAttribute('aria-label',s.slice(11)+' پر شده')}
+   else{b.dataset.s=s;b.onclick=()=>{selected.has(s)?selected.delete(s):selected.add(s);el('msg').textContent='';update()}}
+   times.append(b);
+  }
+  update();
+ }
+ if(managed&&!previous)for(let i=0;i<managed.count;i++){const s=after(managed.start,i);if(free.includes(s))selected.add(s)}
+ month.value=monthName(night);if(!groups.has(month.value)){night=nights[0];month.value=monthName(night)}
+ month.onchange=()=>{const list=groups.get(month.value);night=list.find(n=>openNights.has(n))||list[0];drawStrip();draw()};
+ drawStrip();draw();
+ el('box').append(dock);
+ if(!managed&&!editing)boardBox(el('box'),'');
+ if(managed)action(el('box'),'بازگشت به برنامه',()=>manager(),'ghost');
+ if(editing){el('box').insertBefore(Object.assign(document.createElement('p'),{className:'note',textContent:'ساعت‌های فعلی نوبت شما هم قابل انتخاب‌اند. ساعت‌های جدید را از همین شب یا شب دیگری انتخاب کنید.'}),el('box').querySelector('.nights'));action(el('box'),'انصراف',()=>panel(),'ghost')}
+}
+function boardBox(parent,mineCode,mineRank){
+ const box=document.createElement('section');box.className='board';parent.append(box);
+ call('leaderboard').then(b=>{
+  line(box,'پنج پرچم‌دار برتر','h3');
+  if(!b.top.length){line(box,'هنوز ساعتی کامل نشده است. با اولین نوبت انجام‌شده، جدول پر می‌شود.');return}
+  const ol=document.createElement('ol');
+  const row=(rank,code,hours,me)=>{const li=document.createElement('li');if(me)li.className='me';const r=document.createElement('b');r.textContent=fa(rank);const c=document.createElement('span');c.textContent='کد '+code+(me?' (شما)':'');const h=document.createElement('span');h.textContent=fa(hours)+' ساعت';li.append(r,c,h);ol.append(li)};
+  for(const x of b.top)row(x.rank,x.code,x.hours,x.code===mineCode);
+  if(mineRank&&mineRank.rank&&!b.top.some(x=>x.code===mineCode)){const g=document.createElement('li');g.className='gap';g.textContent='⋯';ol.append(g);row(mineRank.rank,mineCode,mineRank.hours,true)}
+  box.append(ol);action(box,'دیدن جدول کامل رتبه‌ها',()=>boardPage());line(box,'در مجموع '+fa(b.total)+' نفر، '+fa(b.totalHours)+' ساعت پرچم را بالا نگه داشته‌اند. در جدول فقط کدها نمایش داده می‌شود.');
+ }).catch(()=>box.remove())
+}
+async function panel(){
+ editing='';pending='';const [rows,st]=await Promise.all([call('personal',token),call('mine',token)]);view('<h2>پنل من</h2>');
+ const pass=document.createElement('section');pass.className='pass';el('box').append(pass);
+ line(pass,(st.name?st.name+' '+(st.last||'')+'، ':'')+'خوش آمدید').className='hello';
+ const g=document.createElement('div');g.className='grid';pass.append(g);
+ const c=document.createElement('div');line(c,'کد پرچمدار شما','small');line(c,st.code,'strong').className='code';g.append(c);
+ const r=document.createElement('div');line(r,'رتبهٔ شما در جدول','small');const rv=line(r,'','strong');rv.className='rank';
+ if(st.rank){rv.textContent=fa(st.rank)+' ';const t=document.createElement('small');t.textContent='از '+fa(st.total)+' نفر';rv.append(t)}else{rv.textContent='—'}
+ g.append(r);
+ line(pass,st.rank?'رتبه بر اساس ساعت‌های انجام‌شده است و هر ساعت پس از پایانش حساب می‌شود.':'پس از پایان اولین ساعت پرچمداری، رتبهٔ شما در جدول ثبت می‌شود.').className='tip';
+ if(st.next)line(pass,'نوبت بعدی شما: '+rangeText(st.next[0],st.next[1])).className='nextUp';
+ const mini=document.createElement('div');mini.className='mini';el('box').append(mini);
+ for(const [label,value] of [['ساعت پرچمداری',fa(st.hours)],['نوبت انجام‌شده',fa(st.sessions)],['ساعت پیش رو',fa(st.upcoming)]]){const d=document.createElement('div');line(d,value,'strong');line(d,label,'small');mini.append(d)}
+ line(el('box'),'کد شما را به خاطر بسپارید؛ در جدول رتبه‌بندی به‌جای نام، همین کد نمایش داده می‌شود.').className='note';
+ line(el('box'),'نوبت‌های من','h3');
+ if(!rows.length)line(el('box'),'هنوز نوبتی ثبت نکرده‌اید.');
+ for(const [s,target,canEdit,n,requested] of rows.sort()){
+  const bk=document.createElement('div');bk.className='booking';el('box').append(bk);
+  line(bk,rangeText(s,n)).style.fontWeight='700';if(target)line(bk,target==='رد شد'?'درخواست تغییر رد شد.':'در انتظار تأیید مسئول: '+targetText(target,requested)).className='note';
+  if(canEdit)action(bk,'تغییر نوبت',async()=>{editing=s;await calendar()});else if(Date.parse(s.replace(' ','T')+':00+03:30')>Date.now())line(bk,'کمتر از ۱۲ ساعت به شروع مانده و نوبت دیگر قابل تغییر نیست.').className='note';
+ }
+ if(rows.length)line(el('box'),'تا ۱۲ ساعت پیش از شروع، خودتان می‌توانید نوبت را به هر ساعت خالی در همان شب یا شب‌های دیگر ببرید.').className='note';
+ const acts=document.createElement('div');acts.className='row';el('box').append(acts);
+ action(acts,'رزرو نوبت جدید',()=>calendar(),'primary');
+ action(acts,'ویرایش مشخصات',()=>account());
+ action(acts,'جدول رتبه‌ها',()=>boardPage());
+ action(acts,'خروج',async()=>{forgetUser();editing='';pending='';await calendar()},'ghost');
+ boardBox(el('box'),st.code,st.rank?{rank:st.rank,hours:st.hours}:null);
+ if(st.history.length){const d=document.createElement('details');d.className='hist';line(d,'سابقهٔ پرچمداری من','summary');for(const [h,n] of st.history)line(d,rangeText(h,n));el('box').append(d)}
+}
+
+/* ---------- مشخصات من ---------- */
+async function account(){
+ const u=await call('myProfile',token);
+ view('<h2>ویرایش مشخصات</h2>');const box=el('box');
+ line(box,'کد پرچمدار شما: '+u.code).className='note';
+ line(box,'نام','h3');
+ addForm(box,'<label>نام<input required id="ea"></label><label>نام خانوادگی<input required id="eb"></label>','ذخیرهٔ نام',async()=>{await call('setMyName',token,el('ea').value,el('eb').value);notify('نام شما ذخیره شد.')});
+ el('ea').value=u.first;el('eb').value=u.last;
+ line(box,'شماره همراه','h3');
+ line(box,'شمارهٔ فعلی: '+u.mobile+'\nبرای تغییر، شمارهٔ جدید را بنویسید؛ کد تأیید به همان شماره پیامک می‌شود و پس از تأیید ذخیره می‌شود.').className='note';
+ addForm(box,'<label>شمارهٔ جدید<input required id="enp" type="tel" placeholder="09xxxxxxxxx"></label>','ارسال کد تأیید',async()=>{const n=toEn(el('enp').value).trim();await call('requestPhoneChange',token,n);phoneConfirm(n)});
+ line(box,'ورود با نام کاربری و رمز','h3');
+ line(box,u.username?'نام کاربری فعلی: '+u.username:'هنوز نام کاربری ندارید. با ساختن آن، بدون پیامک هم وارد می‌شوید.').className='note';
+ addForm(box,'<label>نام کاربری (انگلیسی)<input required id="eu" class="ltr" autocomplete="username"></label><label>رمز عبور (حداقل ۶ نویسه)<input required id="ep" type="password" autocomplete="new-password"></label>','ذخیرهٔ نام کاربری و رمز',async()=>{await call('setMyLogin',token,el('eu').value,el('ep').value);await account();notify('نام کاربری و رمز ذخیره شد.')});
+ el('eu').value=u.username||'';
+ action(box,'بازگشت به پنل من',()=>panel(),'ghost');
+}
+function phoneConfirm(n){
+ form('تأیید شمارهٔ جدید',field('pc','کد پیامک‌شده به '+n),'تأیید و ذخیره',async()=>{const res=await call('confirmPhoneChange',token,n,toEn(el('pc').value).trim());token=res.token;keepUser();await account();notify('شمارهٔ جدید ذخیره شد.')});
+ el('pc').inputMode='numeric';el('pc').autocomplete='one-time-code';el('pc').classList.add('ltr');
+ action(el('box'),'ارسال دوباره',async()=>{await call('requestPhoneChange',token,n);notify('کد دوباره ارسال شد.')});
+ action(el('box'),'انصراف',()=>account(),'ghost');
+}
+/* ---------- جدول رتبه‌ها (لیدربرد) ---------- */
+const FEATURED_NIGHT='2026-12-06'; // ۱۵ آذر ۱۴۰۵
+async function boardPage(night=''){
+ const d=await call('leaderboardFull',token||'',night);
+ view('<h2>جدول پرچمداران</h2>');const box=el('box');
+ const nights=[...new Set([FEATURED_NIGHT].concat(d.nights))].sort().reverse();
+ const strip=document.createElement('div');strip.className='nights';box.append(strip);
+ const chip=(n,top,bottom)=>{const b=document.createElement('button');b.type='button';const w=document.createElement('small');w.textContent=top;const x=document.createElement('strong');x.textContent=bottom;b.append(w,x);b.setAttribute('aria-pressed',String(n===night));b.onclick=()=>boardPage(n).catch(showErr);strip.append(b)};
+ const fmt=(d0,k)=>new Intl.DateTimeFormat('fa-IR-u-nu-latn',Object.assign({timeZone:'Asia/Tehran'},k)).format(new Date(d0+'T12:00:00+03:30'));
+ chip('','همه','کل');
+ for(const n of nights)chip(n,fmt(n,{month:'long'}),fmt(n,{day:'numeric'}));
+ line(box,(night?'رتبه‌بندی شب '+date(night):'رتبه‌بندی کل رویداد')+' · '+fa(d.total)+' نفر، '+fa(d.totalHours)+' ساعت').className='dayTitle';
+ line(box,'فقط ساعت‌هایی که تمام شده‌اند حساب می‌شوند. به‌جای نام، کد هر نفر نمایش داده می‌شود.').className='note';
+ if(!d.rows.length){line(box,night&&night>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date())?'این شب هنوز نرسیده است؛ پس از پایان ساعت‌ها، جدول این شب پر می‌شود.':'هنوز ساعتی در این بازه کامل نشده است.')}
+ else{
+  const pod=document.createElement('div');pod.className='podium';box.append(pod);
+  for(const i of [1,0,2]){const x=d.rows[i];const c=document.createElement('div');c.className='p'+(i+1)+(x&&x.code===d.me?' me':'');
+   if(x){const m=document.createElement('span');m.className='medal';m.textContent=fa(x.rank);const code=document.createElement('span');code.className='code';code.textContent=x.code+(x.code===d.me?' (شما)':'');const h=document.createElement('span');h.className='hrs';h.textContent=fa(x.hours)+' ساعت';c.append(m,code,h)}
+   const st=document.createElement('span');st.className='step';st.textContent=x?fa(x.rank):'';c.append(st);pod.append(c)}
+  const max=d.rows[0].hours||1,ol=document.createElement('ol');ol.className='lb';box.append(ol);
+  for(const x of d.rows.slice(3)){const li=document.createElement('li');if(x.code===d.me)li.className='me';const r=document.createElement('b');r.textContent=fa(x.rank);const c=document.createElement('span');c.textContent='کد '+x.code+(x.code===d.me?' (شما)':'');const h=document.createElement('span');h.textContent=fa(x.hours)+' ساعت';const bar=document.createElement('span');bar.className='bar';const i=document.createElement('i');i.style.width=Math.max(4,100*x.hours/max)+'%';bar.append(i);li.append(r,c,h,bar);ol.append(li)}
+  const mine=d.rows.find(x=>x.code===d.me);
+  if(mine){const mb=document.createElement('div');mb.className='mybar';const a=document.createElement('span');a.textContent='رتبهٔ شما: '+fa(mine.rank)+' از '+fa(d.total);const b=document.createElement('span');b.textContent='کد '+mine.code+' · '+fa(mine.hours)+' ساعت';mb.append(a,b);box.append(mb)}
+ }
+ action(box,token?'بازگشت به پنل من':'بازگشت به تقویم',()=>token?panel():calendar(),'ghost');
+ const cur=strip.querySelector('[aria-pressed=true]');if(cur)strip.scrollLeft+=cur.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-cur.offsetWidth)/2;
+}
+
+/* ---------- پنل مدیر ---------- */
+let role='',storageKey='parcham-admin-v17';
+function forget(){try{localStorage.removeItem(storageKey)}catch{}token='';me='';role=''}
+function admin(){
+ form('ورود مسئول',field('u','نام کاربری')+field('pw','رمز عبور','password')+'<label class="remember"><input id="remember" type="checkbox"> مرا در این دستگاه به خاطر بسپار (۳۰ روز)</label>','ورود',async()=>{
+  const remember=el('remember').checked,r=await call('adminLogin',el('u').value,el('pw').value,remember);
+  token=r.token;me=r.user;role=r.role;
+  try{if(remember)localStorage.setItem(storageKey,token);else localStorage.removeItem(storageKey)}catch{}
+  await manager();
+ });
+ el('u').autocomplete='username';el('pw').autocomplete='current-password';
+ action(el('box'),'فراموشی رمز مدیر',resetStart);
+}
+function resetStart(){
+ form('بازیابی رمز مدیر',field('resetUser','نام کاربری مدیر'),'دریافت کد پیامکی',async()=>{
+ const user=el('resetUser').value.trim();
+  const r=await call('requestAdminReset',user);
+  form('تعیین رمز جدید',field('rc','کد شش‌رقمی')+field('rp','رمز جدید (حداقل ۸ نویسه)','password'),'ذخیره رمز جدید',async()=>{
+   await call('resetAdminPassword',user,el('rc').value,el('rp').value);forget();admin();el('msg').textContent='رمز تغییر کرد. با رمز جدید وارد شوید.';
+  });
+  el('rc').autocomplete='one-time-code';el('rc').inputMode='numeric';el('rp').autocomplete='new-password';el('rp').minLength=8;
+  line(el('box'),'اگر شمارهٔ بازیابی برای این حساب ثبت شده باشد، کد برای همان شماره ارسال می‌شود و تا ۳ دقیقه اعتبار دارد. درخواست بعدی پس از '+r.retryAfter.toLocaleString('fa-IR')+' ثانیه ممکن است.');
+  action(el('box'),'درخواست مجدد',resetStart);action(el('box'),'بازگشت به ورود',admin);
+ });action(el('box'),'بازگشت به ورود',admin);
+}
+async function restoreAdmin(){
+ try{token=localStorage.getItem(storageKey)||'';if(token){const a=await call('adminInfo',token);me=a.user;role=a.role;await manager();return}}catch{}
+ forget();admin();
+}
+function adminTabs(active){
+ const row=document.createElement('div');row.className='tabs';
+ for(const [k,t] of [['book','نوبت‌ها'],['people','کاربران'],['report','گزارش'],['hours','ساعت‌های طرح'],['texts','متن‌های سایت'],['admins','مدیران'],['password','رمز من']]){
+  if(k==='admins'&&role!=='owner'||['hours','texts'].includes(k)&&role==='limited')continue;
+  const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(k===active));b.onclick=()=>manager(k).catch(showErr);row.append(b)}
+ return row
+}
+async function manager(tab='book'){
+ view('<h2>پنل مسئول</h2>');line(el('box'),'وارد شده با '+me).className='who';el('box').append(adminTabs(tab));
+ const box=el('box');
+ if(tab==='book')await adminBook(box);
+ else if(tab==='people')await adminPeople(box);
+ else if(tab==='report')await adminReport(box);
+ else if(tab==='hours')await adminHours(box);
+ else if(tab==='texts')adminTexts(box);
+ else if(tab==='admins')await adminUsers(box);else passwordForm(box);
+ action(box,'خروج از پنل',async()=>{try{await call('adminLogout',token)}catch(e){}forget();admin()},'ghost')
+}
+async function adminBook(box){
+ const rows=await call('dashboard',token);
+ if(role!=='limited'){const free=await call('available');
+ const details=document.createElement('details');box.append(details);line(details,'ثبت دستی نوبت','summary');
+ const f=addForm(details,'<label>ساعت شروع (آزاد)<select required id="slot"></select></label><label>تعداد ساعت پشت‌سرهم<input required id="count" class="ltr" inputmode="numeric" value="1"></label>'+field('number','شماره همراه','tel')+field('first','نام')+field('last','نام خانوادگی'),'ثبت برای این فرد',async()=>{
+  await call('assign',token,el('slot').value,el('number').value,el('first').value,el('last').value,Number(toEn(el('count').value)));await manager('book');notify('نوبت ثبت شد.')},'primary');
+ for(const s of free)el('slot').add(new Option(when(s),s));
+ const hint=document.createElement('p');f.insertBefore(hint,f.querySelector('button'));
+ const upd=()=>{const s=el('slot').value;hint.textContent=s?'حداکثر '+maxHours(s,free).toLocaleString('fa-IR')+' ساعت پشت‌سرهم آزاد است.':''};
+ el('slot').onchange=upd;upd();
+ if(!free.length){el('slot').add(new Option('نوبت آزادی موجود نیست',''));f.querySelector('button').disabled=true}
+ }
+ line(box,'برنامهٔ نوبت‌ها','h3');
+ if(!rows.length)line(box,'هنوز نوبتی ثبت نشده است.');
+ let previousDay='',group;
+ for(const [s,p,n,target,count,requested] of rows.sort((a,b)=>a[0].localeCompare(b[0]))){
+  const day=s.slice(0,10);
+  if(day!==previousDay){group=document.createElement('section');group.className='dayGroup';box.append(group);line(group,date(day),'h4');previousDay=day}
+  const entry=document.createElement('article');group.append(entry);
+  line(entry,s.slice(11)+' تا '+after(s,count).slice(11)+'  —  '+n,'strong');line(entry,p);
+  if(role!=='limited'){
+   action(entry,'ویرایش نوبت',()=>calendar({start:s,phone:p,count,name:n}));
+   action(entry,'حذف نوبت',async()=>{if(!confirm('نوبت '+n+' ('+s.slice(11)+' تا '+after(s,count).slice(11)+') حذف شود؟'))return;await call('deleteBooking',token,s,p,count);await manager('book');notify('نوبت حذف شد و ذخیره شد.')},'danger');
+  }
+
+  if(role!=='limited'&&target&&target!=='رد شد'){line(entry,'زمان درخواستی: '+targetText(target,requested));for(const accept of [true,false])action(entry,accept?'تأیید جابه‌جایی':'رد درخواست',async()=>{await call('decide',token,s,target,accept,requested);await manager('book');notify(accept?'جابه‌جایی تأیید و ذخیره شد.':'درخواست رد شد و ذخیره شد.')})}
+ }
+}
+async function adminPeople(box){
+ const list=await call('listUsers',token);
+ line(box,'کاربران ('+fa(list.length)+' نفر)','h3');
+ const q=document.createElement('input');q.placeholder='جست‌وجو با نام، شماره یا کد';q.type='search';box.append(q);
+ const wrap=document.createElement('div');wrap.className='ulist';box.append(wrap);
+ function draw(){
+  wrap.replaceChildren();const k=toEn(q.value).trim();
+  const shown=list.filter(u=>!k||(u[1]+' '+u[2]+' '+u[0]+' '+u[3]+' '+u[4]).includes(k)).sort((a,b)=>Number(a[3])-Number(b[3]));
+  if(!shown.length)line(wrap,'کاربری پیدا نشد.');
+  for(const [m,f,l,code,un,hrs] of shown.slice(0,200)){
+   const a=document.createElement('article');wrap.append(a);
+   line(a,f+' '+l,'strong');line(a,'کد '+code+' · '+m+(un?' · '+un:'')+' · '+fa(hrs)+' ساعت').className='meta';
+   if(role!=='limited'){const d=document.createElement('details');line(d,'ویرایش','summary');a.append(d);
+    const fm=addForm(d,'<label>نام<input required></label><label>نام خانوادگی<input required></label><label>شماره همراه<input required type="tel"></label><label>نام کاربری (خالی = حذف ورود با رمز)<input class="ltr"></label>','ذخیرهٔ تغییرات',async()=>{const v=[...fm.querySelectorAll('input')].map(x=>x.value);await call('editUser',token,m,v[0],v[1],toEn(v[2]).trim(),v[3]);await manager('people');notify('مشخصات '+v[0]+' '+v[1]+' ذخیره شد.')});
+    const ins=fm.querySelectorAll('input');ins[0].value=f;ins[1].value=l;ins[2].value=m;ins[3].value=un;}
+  }
+ }
+ q.oninput=draw;draw();
+}
+
+const tehranToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date());
+const shiftDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+let reportRange={preset:'week'};
+async function adminReport(box){
+ const today=tehranToday();
+ const presets=[['today','امروز',today,today],['week','۷ روز اخیر',shiftDay(today,-6),today],['month','ماه اخیر',shiftDay(today,-29),today],['all','کل طرح','2026-11-22',today]];
+ const pr=document.createElement('div');pr.className='presets';box.append(pr);
+ for(const [k,t,f,to] of presets){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(reportRange.preset===k));b.onclick=()=>{reportRange={preset:k,from:f,to};manager('report').catch(showErr)};pr.append(b)}
+ const p=presets.find(x=>x[0]===reportRange.preset);let from=p?p[2]:reportRange.from,to=p?p[3]:reportRange.to;
+ // بازهٔ دلخواه
+ const days=[];for(let d='2026-11-22';d<=shiftDay(today,90);d=shiftDay(d,1))days.push(d);
+ const rg=document.createElement('div');rg.className='range';box.append(rg);
+ const mk=(label,val)=>{const l=document.createElement('label');l.textContent=label;const sel=document.createElement('select');for(const d of days)sel.add(new Option(date(d).split(' سال')[0],d));sel.value=val;l.append(sel);rg.append(l);return sel};
+ const sf=mk('از شب',from<days[0]?days[0]:from),st=mk('تا شب',to);
+ action(rg,'نمایش',()=>{reportRange={preset:'custom',from:sf.value,to:st.value};return manager('report')},'primary');
+ const r=await call('report',token,from,to);
+ const pc=(a,b)=>b?Math.round(100*a/b):0;
+ line(box,'گزارش '+(from===to?'شب '+date(from):'از '+date(from)+' تا '+date(to)),'h3');
+ const k=document.createElement('div');k.className='kpis';box.append(k);
+ for(const [v,l] of [[pc(r.totals.filled,r.totals.slots)+'%','درصد ساعت‌های پرشده'],[fa(r.totals.filled)+' / '+fa(r.totals.slots),'ساعت پر از کل'],[fa(r.totals.empty),'ساعت خالی'],[fa(r.totals.done),'ساعت پرچمداری انجام‌شده'],[fa(r.totals.participants),'نفر شرکت‌کننده در این بازه'],[fa(r.totals.newUsers),'ثبت‌نام جدید در این بازه'],[fa(r.totals.usersTotal),'کل ثبت‌نام‌شدگان']]){const d=document.createElement('div');line(d,v,'strong');line(d,l,'small');k.append(d)}
+ // نمودار ۱: وضعیت هر شب
+ line(box,'وضعیت ساعت‌ها در هر شب','h3');
+ const lg=document.createElement('div');lg.className='legend';lg.innerHTML='<span class="c-fill"><i></i>پر</span><span class="c-empty"><i></i>خالی</span>';box.append(lg);
+ const c1=document.createElement('div');c1.className='chart';box.append(c1);
+ for(const n of r.nights){const row=document.createElement('div');row.className='hbar';row.title=date(n.night)+' — پر: '+n.filled+'، خالی: '+(n.slots-n.filled)+'، افراد: '+n.people;
+  const lab=document.createElement('span');lab.textContent=date(n.night).split(' سال')[0].split(' ').slice(1).join(' ')||n.night;
+  const tr=document.createElement('span');tr.className='track';
+  if(n.slots){const a=document.createElement('span');a.className='c-fill';a.style.width=(100*n.filled/n.slots)+'%';const b=document.createElement('span');b.className='c-empty';b.style.width=(100*(n.slots-n.filled)/n.slots)+'%';if(n.filled)tr.append(a);if(n.slots-n.filled)tr.append(b)}
+  const v=document.createElement('b');v.textContent=n.filled+'/'+n.slots;row.append(lab,tr,v);c1.append(row)}
+ // نمودار ۲: درصد پر شدن هر ساعت
+ line(box,'کدام ساعت‌ها کمتر پر می‌شوند؟','h3');
+ const c2=document.createElement('div');c2.className='chart';box.append(c2);
+ for(const h of r.byHour){const row=document.createElement('div');row.className='hbar';row.title='ساعت '+h.hour+' — '+h.filled+' از '+h.slots+' پر';
+  const lab=document.createElement('span');lab.textContent='ساعت '+h.hour;const tr=document.createElement('span');tr.className='track';const a=document.createElement('span');a.className='c-fill';a.style.width=pc(h.filled,h.slots)+'%';if(h.filled)tr.append(a);
+  const v=document.createElement('b');v.textContent=pc(h.filled,h.slots)+'%';row.append(lab,tr,v);c2.append(row)}
+ // نمودار ۳: ثبت‌نام روزانه
+ if(r.joins.length>1&&r.joins.some(j=>j.count)){line(box,'ثبت‌نام روزانه','h3');const c3=document.createElement('div');c3.className='vbars c-fill';box.append(c3);const mx=Math.max(1,...r.joins.map(j=>j.count));
+  for(const j of r.joins){const b=document.createElement('span');b.style.height=Math.max(j.count?4:0,100*j.count/mx)+'%';b.title=date(j.day)+': '+j.count+' ثبت‌نام';c3.append(b)}
+  const ax=document.createElement('div');ax.className='axis';const a1=document.createElement('span');a1.textContent=date(r.joins[0].day).split(' سال')[0];const a2=document.createElement('span');a2.textContent=date(r.joins[r.joins.length-1].day).split(' سال')[0];ax.append(a1,a2);box.append(ax);
+  if(r.totals.unknownJoin)line(box,fa(r.totals.unknownJoin)+' نفر پیش از نسخهٔ جدید ثبت‌نام کرده‌اند و تاریخ ثبت‌نامشان مشخص نیست.').className='note'}
+ // جدول
+ line(box,'جدول شب‌ها','h3');
+ const tw=document.createElement('div');tw.className='tblwrap';box.append(tw);
+ const tb=document.createElement('table');tb.className='tbl';tw.append(tb);
+ const tr0=tb.insertRow();for(const h of ['شب','پر','خالی','درصد','افراد','انجام‌شده']){const th=document.createElement('th');th.textContent=h;tr0.append(th)}
+ for(const n of r.nights){const tr=tb.insertRow();for(const v of [date(n.night).split(' سال')[0],fa(n.filled),fa(n.slots-n.filled),pc(n.filled,n.slots)+'%',fa(n.people),fa(n.done)])tr.insertCell().textContent=v}
+ if(r.totals.unknownJoin&&!(r.joins.length>1&&r.joins.some(j=>j.count)))line(box,fa(r.totals.unknownJoin)+' نفر پیش از نسخهٔ جدید ثبت‌نام کرده‌اند و تاریخ ثبت‌نامشان مشخص نیست.').className='note';
+ if(r.top.length){line(box,'بیشترین ساعت در این بازه','h3');const tw2=document.createElement('div');tw2.className='tblwrap';box.append(tw2);const t2=document.createElement('table');t2.className='tbl';tw2.append(t2);
+  const h2=t2.insertRow();for(const h of ['نام','کد','رزرو','انجام‌شده']){const th=document.createElement('th');th.textContent=h;h2.append(th)}
+  for(const x of r.top){const tr=t2.insertRow();for(const v of [x.name,x.code,fa(x.booked),fa(x.done)])tr.insertCell().textContent=v}}
+ const acts=document.createElement('div');acts.className='row noprint';box.append(acts);
+ action(acts,'دانلود اکسل (CSV)',()=>{
+  const rows=[['شب','تاریخ میلادی','ساعت پر','ساعت خالی','درصد','افراد','ساعت انجام‌شده']].concat(r.nights.map(n=>[date(n.night),n.night,n.filled,n.slots-n.filled,pc(n.filled,n.slots),n.people,n.done]));
+  rows.push([],['جمع','',r.totals.filled,r.totals.empty,pc(r.totals.filled,r.totals.slots),r.totals.participants,r.totals.done],['کل ثبت‌نام‌شدگان',r.totals.usersTotal],['ثبت‌نام جدید',r.totals.newUsers]);
+  const csv='﻿'+rows.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='gozaresh-'+from+'-'+to+'.csv';document.body.append(a);a.click();a.remove();
+ },'primary');
+ action(acts,'چاپ / ذخیرهٔ PDF',()=>print());
+}
+async function adminHours(box){
+ const [hours,reminderHours]=await Promise.all([call('getBookingHours',token),call('getReminderHours',token)]);
+ line(box,'ساعت‌های طرح','h3');
+ line(box,'نوبت‌ها یک‌ساعته‌اند. اگر پایان کوچک‌تر از شروع باشد، بازه از نیمه‌شب می‌گذرد (مثلاً ۲۰:۰۰ تا ۰۵:۰۰). نوبت‌های ثبت‌شده قبلی با تغییر ساعت‌ها حذف نمی‌شوند.');
+ const f=addForm(box,'<label>ساعت شروع<select id="hs"></select></label><label>ساعت پایان<select id="he"></select></label>','ذخیره ساعات',async()=>{await call('setBookingHours',token,el('hs').value,el('he').value);cfg.hours=[el('hs').value,el('he').value];await manager('hours');notify('ساعت‌های طرح به‌روز شد.')});
+ for(const h of hourOptions()){el('hs').add(new Option(h,h));el('he').add(new Option(h,h))}
+ el('hs').value=hours[0];el('he').value=hours[1];
+ line(box,'یادآوری پیامکی','h3');
+ addForm(box,'<label>چند ساعت پیش از شروع نوبت؟<input id="reminderHours" class="ltr" inputmode="decimal" required aria-describedby="reminderHint"></label><p id="reminderHint" class="note">مثلاً ۴ برای چهار ساعت یا ۱٫۵ برای یک ساعت و نیم.</p>','ذخیره زمان یادآوری',async()=>{
+  await call('setReminderHours',token,toEn(el('reminderHours').value).replace(/[٫,]/g,'.'));
+  notify('زمان یادآوری ذخیره شد.');
+ });
+ el('reminderHours').value=reminderHours;
+ const ds=await call('getDailySms',token);
+ line(box,'پیامک وضعیت روزانه (ساعت ۱۴)','h3');
+ line(box,'هر روز ساعت ۱۴ پیامکی با تعداد ساعت‌های پر و خالیِ همان شب ارسال می‌شود؛ بدون نام و شمارهٔ افراد. نمونهٔ امروز:\n'+ds.preview).className='note';
+ const df=addForm(box,'<label>شماره‌های دریافت گزارش (هر شماره در یک خط)<textarea id="dsPhones" class="ltr" style="min-height:90px"></textarea></label><label class="remember"><input type="checkbox" id="dsOn"> ارسال روزانه فعال باشد</label>','ذخیرهٔ تنظیمات گزارش',async()=>{const r=await call('setDailySms',token,toEn(el('dsPhones').value),el('dsOn').checked);notify(r.active?'گزارش روزانه فعال شد.':'گزارش روزانه غیرفعال شد.')});
+ el('dsPhones').value=ds.phones.join('\n');el('dsOn').checked=ds.active;
+ action(box,'ارسال آزمایشی همین حالا',async()=>{await call('testDailySms',token);notify('پیامک آزمایشی ارسال شد.')});
+
+}
+function adminTexts(box){
+ line(box,'متن‌های سایت','h3');
+ const defs=[['org','نام مجموعه (کنار لوگو)'],['kicker','عنوان کوچک بالای تیتر'],['title','تیتر اصلی'],['intro','متن معرفی (هر پاراگراف در یک خط)','area'],['calendarTitle','عنوان تقویم'],['hoursNote','یادداشت زیر تقویم'],['footer','متن پایین صفحه (اختیاری)','area']];
+ const html=defs.map(([k,l,a])=>'<label>'+l+(a?'<textarea id="t_'+k+'">':'<input id="t_'+k+'" maxlength="2000">')+(a?'</textarea>':'')+'</label>').join('');
+ addForm(box,html,'ذخیره متن‌ها',async()=>{const v={};for(const [k] of defs)v[k]=el('t_'+k).value;cfg.texts=await call('setSiteTexts',token,v);applyTexts();notify('متن‌ها ذخیره شد.')});
+ for(const [k] of defs)el('t_'+k).value=cfg.texts[k]||'';
+}
+async function adminUsers(box){
+ const list=await call('listAdmins',token);
+ line(box,'مدیران','h3');
+ const roleOptions='<option value="limited">محدود · مشاهدهٔ نوبت‌ها</option><option value="full">کامل · مدیریت نوبت‌ها و تنظیمات سایت</option>';
+ for(const {user,role:level,mobile} of list){
+  line(box,user+(level==='owner'?' · مدیر اصلی':''),'h3');
+  if(level==='owner')continue;
+  const f=addForm(box,'<label>شمارهٔ بازیابی<input type="tel" placeholder="09xxxxxxxxx"></label>'+'<label>سطح دسترسی<select>'+roleOptions+'</select></label>','ذخیره دسترسی',async()=>{
+   await call('setAdminRole',token,user,f.querySelector('select').value,toEn(f.querySelector('input').value).trim());await manager('admins');notify('تغییرات '+user+' ذخیره شد.');
+  });
+  f.querySelector('select').value=level;f.querySelector('input').value=mobile||'';
+  action(box,'حذف مدیر',async()=>{if(confirm('مدیر '+user+' حذف شود؟')){await call('removeAdmin',token,user);await manager('admins');notify('مدیر حذف شد و ذخیره شد.')}},'danger');
+ }
+ line(box,'افزودن مدیر جدید','h3');
+ addForm(box,field('newMobile','شمارهٔ بازیابی مدیر','tel')+'<label>نام کاربری (انگلیسی)<input required id="nu" autocomplete="off" pattern="[A-Za-z0-9._-]{3,32}"></label><label>رمز عبور (حداقل ۸ نویسه)<input required id="np" type="password" minlength="8" autocomplete="new-password"></label><label>سطح دسترسی<select id="newRole">'+roleOptions+'</select></label>','افزودن مدیر',async()=>{await call('addAdmin',token,el('nu').value,el('np').value,el('newRole').value,el('newMobile').value);await manager('admins');notify('مدیر جدید اضافه شد.')});
+}
+function passwordForm(box){
+ line(box,'تغییر رمز خودم','h3');
+ addForm(box,'<label>رمز فعلی<input required id="op" type="password" autocomplete="current-password"></label><label>رمز جدید (حداقل ۸ نویسه)<input required id="cp" type="password" minlength="8" autocomplete="new-password"></label>','تغییر رمز',async()=>{await call('changeAdminPassword',token,el('op').value,el('cp').value);forget();admin();notify('رمز تغییر کرد. دوباره وارد شوید.')});
+}
+
+(async()=>{
+ applyTexts();await loadConfig();
+ el('home').onclick=goHome;el('home').onkeydown=e=>{if(e.key==='Enter')goHome()};
+ el('boardBtn').onclick=()=>{scrollTo({top:0});boardPage().catch(showErr)};el('boardBtn').hidden=isAdminPage;
+ if(isAdminPage){await restoreAdmin();firstView=false}
+ else{
+  try{token=localStorage.getItem(USER_KEY)||''}catch(e){}
+  if(token)el('account').textContent='پنل من';
+  el('account').hidden=false;el('account').onclick=()=>{if(token)panel().catch(showErr);else{pending='';login()}};
+  view('<h2>تقویم نوبت‌ها</h2><p>در حال دریافت زمان‌های آزاد…</p>');
+  calendar().catch(e=>{view('<h2>تقویم نوبت‌ها</h2>');showErr(e);action(el('box'),'تلاش دوباره',()=>calendar())}).finally(()=>{firstView=false})
+ }
+})();
+</script></body></html>
