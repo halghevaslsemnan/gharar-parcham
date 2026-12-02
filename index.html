@@ -561,14 +561,21 @@ async function boardPage(night=''){
 let role='',storageKey='parcham-admin-v17';
 function forget(){try{localStorage.removeItem(storageKey)}catch{}token='';me='';role=''}
 function admin(){
- form('ورود مسئول',field('u','نام کاربری')+field('pw','رمز عبور','password')+'<label class="remember"><input id="remember" type="checkbox"> مرا در این دستگاه به خاطر بسپار (۳۰ روز)</label>','ورود',async()=>{
+ // اگر مدیر در سایت حلقه وصل وارد شده باشد، خودکار وارد می‌شود
+ let hub=null;try{hub=JSON.parse(localStorage.getItem('hv_cred')||'null')}catch{}
+ if(hub&&hub.u&&!admin.tried){admin.tried=true;
+  view('<p>در حال ورود با حساب حلقه وصل…</p>');
+  call('adminLogin',hub.u,hub.p,true).then(async r=>{token=r.token;me=r.user;role=r.role;try{localStorage.setItem(storageKey,token)}catch{}await manager()}).catch(()=>admin());
+  return;
+ }
+ form('ورود با حساب حلقه وصل',field('u','نام کاربری')+field('pw','رمز عبور','password')+'<label class="remember"><input id="remember" type="checkbox"> مرا در این دستگاه به خاطر بسپار (۳۰ روز)</label>','ورود',async()=>{
   const remember=el('remember').checked,r=await call('adminLogin',el('u').value,el('pw').value,remember);
   token=r.token;me=r.user;role=r.role;
   try{if(remember)localStorage.setItem(storageKey,token);else localStorage.removeItem(storageKey)}catch{}
   await manager();
  });
  el('u').autocomplete='username';el('pw').autocomplete='current-password';
- action(el('box'),'فراموشی رمز مدیر',resetStart);
+ action(el('box'),'رمز را فراموش کرده‌اید؟ از مدیر کل حلقه وصل بخواهید آن را عوض کند.',()=>{});
 }
 function resetStart(){
  form('بازیابی رمز مدیر',field('resetUser','نام کاربری مدیر'),'دریافت کد پیامکی',async()=>{
