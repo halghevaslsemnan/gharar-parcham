@@ -475,16 +475,16 @@ function boardBox(parent,mineCode,mineRank){
   line(box,'پنج پرچم‌دار برتر','h3');
   if(!b.top.length){line(box,'هنوز ساعتی کامل نشده است. با اولین نوبت انجام‌شده، جدول پر می‌شود.');return}
   const ol=document.createElement('ol');
-  const row=(rank,code,hours,me)=>{const li=document.createElement('li');if(me)li.className='me';const r=document.createElement('b');r.textContent=fa(rank);const c=document.createElement('span');c.textContent='کد '+code+(me?' (شما)':'');const h=document.createElement('span');h.textContent=fa(hours)+' ساعت';li.append(r,c,h);ol.append(li)};
-  for(const x of b.top)row(x.rank,x.code,x.hours,x.code===mineCode);
+  const row=(rank,code,hours,me,name)=>{const li=document.createElement('li');if(me)li.className='me';const r=document.createElement('b');r.textContent=fa(rank);const c=document.createElement('span');c.textContent=(name?name+' · ':'')+'کد '+code+(me?' (شما)':'');const h=document.createElement('span');h.textContent=fa(hours)+' ساعت';li.append(r,c,h);ol.append(li)};
+  for(const x of b.top)row(x.rank,x.code,x.hours,x.code===mineCode,x.name);
   if(mineRank&&mineRank.rank&&!b.top.some(x=>x.code===mineCode)){const g=document.createElement('li');g.className='gap';g.textContent='⋯';ol.append(g);row(mineRank.rank,mineCode,mineRank.hours,true)}
-  box.append(ol);action(box,'دیدن جدول کامل رتبه‌ها',()=>boardPage());line(box,'در مجموع '+fa(b.total)+' نفر، '+fa(b.totalHours)+' ساعت پرچم را بالا نگه داشته‌اند. در جدول فقط کدها نمایش داده می‌شود.');
+  box.append(ol);action(box,'دیدن جدول کامل رتبه‌ها',()=>boardPage());line(box,'در مجموع '+fa(b.total)+' نفر، '+fa(b.totalHours)+' ساعت پرچم را بالا نگه داشته‌اند.');
  }).catch(()=>box.remove())
 }
 async function panel(){
  editing='';pending='';let rows,st;
  try{[rows,st]=await Promise.all([call('personal',token),call('mine',token)])}
- catch(e){if(/ابتدا مشخصات/.test(String(e&&e.message||e))){profile();return}throw e}view('<h2>پنل من</h2>');
+ catch(e){if(/ابتدا مشخصات/.test(String(e&&e.message||e))){forgetUser();login('phone');notify('برای ثبت‌نام، شماره همراه خود را وارد کنید تا کد تأیید برایتان پیامک شود.');return}throw e}view('<h2>پنل من</h2>');
  const pass=document.createElement('section');pass.className='pass';el('box').append(pass);
  line(pass,(st.name?st.name+' '+(st.last||'')+'، ':'')+'خوش آمدید').className='hello';
  const g=document.createElement('div');g.className='grid';pass.append(g);
@@ -539,25 +539,27 @@ function phoneConfirm(n){
 }
 /* ---------- جدول رتبه‌ها (لیدربرد) ---------- */
 const FEATURED_NIGHT='2026-12-06'; // ۱۵ آذر ۱۴۰۵
-async function boardPage(night=''){
- const d=await call('leaderboardFull',token||'',night);
+async function boardPage(night='',period='week'){
+ if(night)period='';
+ const d=await call('leaderboardFull',token||'',night,period);
  view('<h2>جدول پرچمداران</h2>');const box=el('box');
  const nights=[...new Set([FEATURED_NIGHT].concat(d.nights))].sort().reverse();
  const strip=document.createElement('div');strip.className='nights';box.append(strip);
- const chip=(n,top,bottom)=>{const b=document.createElement('button');b.type='button';const w=document.createElement('small');w.textContent=top;const x=document.createElement('strong');x.textContent=bottom;b.append(w,x);b.setAttribute('aria-pressed',String(n===night));b.onclick=()=>boardPage(n).catch(showErr);strip.append(b)};
+ const chip=(n,top,bottom)=>{const b=document.createElement('button');b.type='button';const w=document.createElement('small');w.textContent=top;const x=document.createElement('strong');x.textContent=bottom;b.append(w,x);b.setAttribute('aria-pressed',String(n===night&&!d.period));b.onclick=()=>boardPage(n,'').catch(showErr);strip.append(b)};
+ const per=document.createElement('div');per.className='seg';per.style.gridTemplateColumns='repeat(3,1fr)';box.insertBefore(per,strip);
+ for(const [k,l] of [['week','هفتگی'],['month','ماهانه'],['','کل']]){const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',String(!night&&d.period===k));b.onclick=()=>boardPage('',k).catch(showErr);per.append(b)}
  const fmt=(d0,k)=>new Intl.DateTimeFormat('fa-IR-u-nu-latn',Object.assign({timeZone:'Asia/Tehran'},k)).format(new Date(d0+'T12:00:00+03:30'));
- chip('','همه','کل');
  for(const n of nights)chip(n,fmt(n,{month:'long'}),fmt(n,{day:'numeric'}));
- line(box,(night?'رتبه‌بندی شب '+date(night):'رتبه‌بندی کل رویداد')+' · '+fa(d.total)+' نفر، '+fa(d.totalHours)+' ساعت').className='dayTitle';
- line(box,'فقط ساعت‌هایی که تمام شده‌اند حساب می‌شوند. به‌جای نام، کد هر نفر نمایش داده می‌شود.').className='note';
+ line(box,(night?'رتبه‌بندی شب '+date(night):d.period==='week'?'رتبه‌بندی هفتگی (۷ شب اخیر)':d.period==='month'?'رتبه‌بندی ماهانه (۳۰ شب اخیر)':'رتبه‌بندی کل رویداد')+' · '+fa(d.total)+' نفر، '+fa(d.totalHours)+' ساعت').className='dayTitle';
+ line(box,'فقط ساعت‌هایی که تمام شده‌اند حساب می‌شوند. در جدول فقط نام کوچک و کد هر نفر نمایش داده می‌شود.').className='note';
  if(!d.rows.length){line(box,night&&night>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date())?'این شب هنوز نرسیده است؛ پس از پایان ساعت‌ها، جدول این شب پر می‌شود.':'هنوز ساعتی در این بازه کامل نشده است.')}
  else{
   const pod=document.createElement('div');pod.className='podium';box.append(pod);
   for(const i of [1,0,2]){const x=d.rows[i];const c=document.createElement('div');c.className='p'+(i+1)+(x&&x.code===d.me?' me':'');
-   if(x){const m=document.createElement('span');m.className='medal';m.textContent=fa(x.rank);const code=document.createElement('span');code.className='code';code.textContent=x.code+(x.code===d.me?' (شما)':'');const h=document.createElement('span');h.className='hrs';h.textContent=fa(x.hours)+' ساعت';c.append(m,code,h)}
+   if(x){const m=document.createElement('span');m.className='medal';m.textContent=fa(x.rank);const code=document.createElement('span');code.className='code';code.textContent=(x.name?x.name+' · ':'')+'کد '+x.code+(x.code===d.me?' (شما)':'');const h=document.createElement('span');h.className='hrs';h.textContent=fa(x.hours)+' ساعت';c.append(m,code,h)}
    const st=document.createElement('span');st.className='step';st.textContent=x?fa(x.rank):'';c.append(st);pod.append(c)}
   const max=d.rows[0].hours||1,ol=document.createElement('ol');ol.className='lb';box.append(ol);
-  for(const x of d.rows.slice(3)){const li=document.createElement('li');if(x.code===d.me)li.className='me';const r=document.createElement('b');r.textContent=fa(x.rank);const c=document.createElement('span');c.textContent='کد '+x.code+(x.code===d.me?' (شما)':'');const h=document.createElement('span');h.textContent=fa(x.hours)+' ساعت';const bar=document.createElement('span');bar.className='bar';const i=document.createElement('i');i.style.width=Math.max(4,100*x.hours/max)+'%';bar.append(i);li.append(r,c,h,bar);ol.append(li)}
+  for(const x of d.rows.slice(3)){const li=document.createElement('li');if(x.code===d.me)li.className='me';const r=document.createElement('b');r.textContent=fa(x.rank);const c=document.createElement('span');c.textContent=(x.name?x.name+' · ':'')+'کد '+x.code+(x.code===d.me?' (شما)':'');const h=document.createElement('span');h.textContent=fa(x.hours)+' ساعت';const bar=document.createElement('span');bar.className='bar';const i=document.createElement('i');i.style.width=Math.max(4,100*x.hours/max)+'%';bar.append(i);li.append(r,c,h,bar);ol.append(li)}
   const mine=d.rows.find(x=>x.code===d.me);
   if(mine){const mb=document.createElement('div');mb.className='mybar';const a=document.createElement('span');a.textContent='رتبهٔ شما: '+fa(mine.rank)+' از '+fa(d.total);const b=document.createElement('span');b.textContent='کد '+mine.code+' · '+fa(mine.hours)+' ساعت';mb.append(a,b);box.append(mb)}
  }
