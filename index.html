@@ -482,7 +482,9 @@ function boardBox(parent,mineCode,mineRank){
  }).catch(()=>box.remove())
 }
 async function panel(){
- editing='';pending='';const [rows,st]=await Promise.all([call('personal',token),call('mine',token)]);view('<h2>پنل من</h2>');
+ editing='';pending='';let rows,st;
+ try{[rows,st]=await Promise.all([call('personal',token),call('mine',token)])}
+ catch(e){if(/ابتدا مشخصات/.test(String(e&&e.message||e))){profile();return}throw e}view('<h2>پنل من</h2>');
  const pass=document.createElement('section');pass.className='pass';el('box').append(pass);
  line(pass,(st.name?st.name+' '+(st.last||'')+'، ':'')+'خوش آمدید').className='hello';
  const g=document.createElement('div');g.className='grid';pass.append(g);
@@ -500,9 +502,9 @@ async function panel(){
  for(const [s,target,canEdit,n,requested] of rows.sort()){
   const bk=document.createElement('div');bk.className='booking';el('box').append(bk);
   line(bk,rangeText(s,n)).style.fontWeight='700';if(target)line(bk,target==='رد شد'?'درخواست تغییر رد شد.':'در انتظار تأیید مسئول: '+targetText(target,requested)).className='note';
-  if(canEdit)action(bk,'تغییر نوبت',async()=>{editing=s;await calendar()});else if(Date.parse(s.replace(' ','T')+':00+03:30')>Date.now())line(bk,'کمتر از ۱۲ ساعت به شروع مانده و نوبت دیگر قابل تغییر نیست.').className='note';
+  if(canEdit)action(bk,'تغییر نوبت',async()=>{editing=s;await calendar()});else if(Date.parse(s.replace(' ','T')+':00+03:30')>Date.now())line(bk,'مهلت تغییر این نوبت (ساعت ۱۴ همان روز) گذشته است.').className='note';
  }
- if(rows.length)line(el('box'),'تا ۱۲ ساعت پیش از شروع، خودتان می‌توانید نوبت را به هر ساعت خالی در همان شب یا شب‌های دیگر ببرید.').className='note';
+ if(rows.length)line(el('box'),'تا ساعت ۱۴ همان روز، خودتان می‌توانید نوبت را به هر ساعت خالی در همان شب یا شب‌های دیگر ببرید.').className='note';
  const acts=document.createElement('div');acts.className='row';el('box').append(acts);
  action(acts,'رزرو نوبت جدید',()=>calendar(),'primary');
  action(acts,'ویرایش مشخصات',()=>account());
@@ -721,6 +723,8 @@ async function adminReport(box){
  const acts=document.createElement('div');acts.className='row noprint';box.append(acts);
  action(acts,'دانلود اکسل کامل (xlsx)',()=>exportXlsx(from,to),'primary');
  action(acts,'اکسل همهٔ کاربران ثبت‌نام‌شده',()=>exportUsersXlsx(),'primary');
+ action(acts,'جدول نوبت‌ها (اکسل رنگی)',()=>nightXlsx(from,to),'primary');
+ action(acts,'جدول نوبت‌ها (PDF)',()=>nightPdf(from,to),'primary');
  action(acts,'دانلود CSV',()=>{
   const rows=[['شب','تاریخ میلادی','ساعت پر','ساعت خالی','درصد','افراد','ساعت انجام‌شده']].concat(r.nights.map(n=>[date(n.night),n.night,n.filled,n.slots-n.filled,pc(n.filled,n.slots),n.people,n.done]));
   rows.push([],['جمع','',r.totals.filled,r.totals.empty,pc(r.totals.filled,r.totals.slots),r.totals.participants,r.totals.done],['کل ثبت‌نام‌شدگان',r.totals.usersTotal],['ثبت‌نام جدید',r.totals.newUsers]);
@@ -732,7 +736,7 @@ async function adminReport(box){
 /* ---------- خروجی اکسل کامل (داشبورد + ثبت‌نام‌کنندگان + نوبت‌ها) ---------- */
 function loadXlsx_(){
  if(window.XLSX)return Promise.resolve();
- return new Promise((ok,bad)=>{const s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'/gharar-parcham/':'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/')+'xlsx.mini.min.js';s.onload=ok;s.onerror=()=>bad(Error('بارگذاری ابزار اکسل ممکن نشد. اینترنت را بررسی کنید.'));document.head.append(s)});
+ return new Promise((ok,bad)=>{const s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'/gharar-parcham/':'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/')+(location.hostname.endsWith('github.io')?'xlsx-style.min.js':'xlsx.min.js');s.onload=ok;s.onerror=()=>bad(Error('بارگذاری ابزار اکسل ممکن نشد. اینترنت را بررسی کنید.'));document.head.append(s)});
 }
 async function exportXlsx(from,to){
  const [d]=await Promise.all([call('exportAll',token,from,to),loadXlsx_()]);
@@ -750,12 +754,11 @@ async function exportXlsx(from,to){
  const people=[['رتبه','کد','نام','نام خانوادگی','نام کاربری','شماره تماس','تاریخ ثبت‌نام','ساعت انجام‌شده','کل ساعت‌های رزرو','ساعت‌های پیش رو','ساعت‌های رزروشده']]
   .concat(d.people.slice().sort((a,b)=>(a.rank||1e9)-(b.rank||1e9)||String(a.code).localeCompare(String(b.code)))
   .map(p=>[p.rank||'—',p.code,p.first,p.last,p.username,p.mobile,p.joined?date(p.joined):'',p.done,p.booked,p.upcoming,p.slots.map(s=>date(s.slice(0,10))+' '+hh(s)).join('، ')]));
- const bookings=[['شب','تاریخ میلادی','ساعت','کد','نام','شماره تماس','وضعیت']]
-  .concat(d.bookings.map(b=>[date(b.night),b.start.slice(0,10),hh(b.start),b.code,b.name,b.mobile,b.done?'انجام‌شده':'پیش رو']));
+
  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
  XLSX.utils.book_append_sheet(wb,sheet(dash,[24,22,12,12,12,12,14]),'داشبورد');
  XLSX.utils.book_append_sheet(wb,sheet(people,[7,8,14,16,16,14,22,14,14,14,80]),'ثبت‌نام‌کنندگان');
- XLSX.utils.book_append_sheet(wb,sheet(bookings,[24,13,8,8,24,14,12]),'نوبت‌ها');
+ XLSX.utils.book_append_sheet(wb,nightSheet_(nightRows_(d,from,to)),'نوبت‌ها');
  XLSX.writeFile(wb,'gharar-parcham-'+from+'_'+to+'.xlsx');
 }
 async function exportUsersXlsx(){
@@ -766,6 +769,51 @@ async function exportUsersXlsx(){
  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
  XLSX.utils.book_append_sheet(wb,ws,'کاربران');
  XLSX.writeFile(wb,'gharar-parcham-users-'+new Date().toISOString().slice(0,10)+'.xlsx');
+}
+/* ---------- جدول رنگی نوبت‌ها به تفکیک شب (اکسل و PDF) ---------- */
+const NIGHT_COLORS=['D8E4BC','E6B8B7','CCC0DA','B7DEE8','FCD5B4','A9D4DE','B4C6E7','F8CBAD','C6E0B4','FFE699','D9D2E9','BDD7EE'];
+function nightRows_(d,from,to){
+ const list=d.bookings.filter(b=>b.night>=from&&b.night<=to).sort((a,b)=>a.start.localeCompare(b.start));
+ const nights=[...new Set(list.map(b=>b.night))];
+ return list.map(b=>({night:b.night,color:NIGHT_COLORS[nights.indexOf(b.night)%NIGHT_COLORS.length],cells:[date(b.night),b.start.slice(11,16),b.code,b.name,b.mobile]}));
+}
+const NIGHT_HEAD=['شب','ساعت','کد','نام','شماره تماس'];
+function nightSheet_(rows){
+ const ws=XLSX.utils.aoa_to_sheet([NIGHT_HEAD].concat(rows.map(r=>r.cells)));
+ ws['!cols']=[{wch:26},{wch:8},{wch:8},{wch:26},{wch:15}];
+ const border={top:{style:'thin',color:{rgb:'555555'}},bottom:{style:'thin',color:{rgb:'555555'}},left:{style:'thin',color:{rgb:'555555'}},right:{style:'thin',color:{rgb:'555555'}}};
+ const font={name:'Vazirmatn',sz:11};
+ NIGHT_HEAD.forEach((_,c)=>{const ref=XLSX.utils.encode_cell({r:0,c});ws[ref].s={font:Object.assign({bold:true},font),fill:{fgColor:{rgb:'FFFFFF'}},border,alignment:{horizontal:'center',vertical:'center',readingOrder:2}}});
+ rows.forEach((row,i)=>NIGHT_HEAD.forEach((_,c)=>{const ref=XLSX.utils.encode_cell({r:i+1,c});if(!ws[ref])ws[ref]={t:'s',v:''};ws[ref].t='s';ws[ref].v=String(ws[ref].v);
+  ws[ref].s={font,fill:{patternType:'solid',fgColor:{rgb:row.color}},border,alignment:{horizontal:c===1||c===2||c===4?'center':'right',vertical:'center',readingOrder:2}}}));
+ ws['!views']=[{RTL:true}];
+ return ws;
+}
+async function nightXlsx(from,to){
+ const [d]=await Promise.all([call('exportAll',token,from,to),loadXlsx_()]);
+ const rows=nightRows_(d,from,to);if(!rows.length)throw Error('در این بازه نوبتی ثبت نشده است.');
+ const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+ XLSX.utils.book_append_sheet(wb,nightSheet_(rows),'نوبت‌ها');
+ XLSX.writeFile(wb,'gharar-parcham-nobat-'+from+'_'+to+'.xlsx');
+}
+async function nightPdf(from,to){
+ const w=window.open('','_blank');
+ if(!w)throw Error('مرورگر پنجرهٔ چاپ را بست. اجازهٔ باز شدن پنجره (Pop-up) را بدهید.');
+ w.document.write('<p style="font-family:tahoma;direction:rtl;padding:20px">در حال آماده‌سازی…</p>');
+ let d;try{d=await call('exportAll',token,from,to)}catch(e){w.close();throw e}
+ const rows=nightRows_(d,from,to);if(!rows.length){w.close();throw Error('در این بازه نوبتی ثبت نشده است.')}
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const title='نوبت‌های قرار پرچم — '+(from===to?date(from):'از '+date(from)+' تا '+date(to));
+ w.document.open();
+ w.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">'+
+  '<style>@page{size:A4 portrait;margin:12mm}body{font-family:Vazirmatn,Tahoma,sans-serif;margin:0;color:#111}h1{font-size:15px;margin:0 0 8px}'+
+  'table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border:1px solid #555;padding:3px 6px;white-space:nowrap}th{background:#fff;font-weight:700}'+
+  'td.c{text-align:center;direction:ltr}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}thead{display:table-header-group}</style></head><body>'+
+  '<h1>'+esc(title)+'</h1><table><thead><tr>'+NIGHT_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(r=>'<tr style="background:#'+r.color+'">'+r.cells.map((v,c)=>'<td'+(c===1||c===2||c===4?' class="c"':'')+'>'+esc(v)+'</td>').join('')+'</tr>').join('')+
+  '</tbody></table><script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>');
+ w.document.close();
 }
 async function adminHours(box){
  const [hours,reminderHours]=await Promise.all([call('getBookingHours',token),call('getReminderHours',token)]);
