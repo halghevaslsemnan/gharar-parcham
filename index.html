@@ -314,6 +314,26 @@ html.embed body[data-route=admin] main{margin:0;border-radius:0;box-shadow:none;
 .cm-row button{min-height:38px!important;padding:4px 14px!important;font-size:14px!important;width:auto!important;margin:0!important}
 .cm-next{background:var(--action)!important;color:var(--on)!important;border-color:var(--action)!important}
 .cm-ghost{background:transparent!important;border-color:transparent!important;color:var(--muted)!important}
+
+/* تقویم بازهٔ گزارش */
+.rcal{border:1px solid var(--line);border-radius:18px;padding:12px;margin:12px 0 8px;max-width:440px}
+.rquick{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.rquick button{flex:0 0 auto;min-height:36px!important;padding:4px 14px!important;font-size:14px!important;border-radius:99px!important;width:auto!important;margin:0!important}
+.rhead{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.rhead b{font-size:16px}
+.rhead button{min-height:40px!important;width:40px!important;padding:0!important;font-size:22px!important;border-radius:50%!important;margin:0!important}
+.rgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.rgrid i{font-style:normal;font-size:12.5px;color:var(--muted);padding:2px 0}
+.rgrid button{min-height:42px!important;padding:0!important;margin:0!important;width:100%!important;border-radius:10px!important;font-size:15px!important;font-variant-numeric:tabular-nums;border:1px solid transparent!important;background:transparent!important;color:var(--text)!important}
+.rgrid button:disabled{opacity:.3}
+.rgrid button.today{border-color:var(--action)!important}
+.rgrid button.in{background:var(--soft)!important}
+.rgrid button.s,.rgrid button.e{background:var(--action)!important;color:var(--on)!important;font-weight:700}
+.rfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rfoot span{font-size:14px;color:var(--muted)}
+.rexp{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rexp button{margin:0!important;width:100%!important}
+.rfoot button{margin:0!important;width:auto!important}
+@media(max-width:520px){.rcal{max-width:none;padding:10px}.rfoot button{flex:1 1 100%}}
 </style></head><body data-route="public"><script>document.body.dataset.route=new URLSearchParams(location.search).get("page")==="admin"?"admin":"public";window.BOOT={"hours":["20:00","05:00"],"texts":{"org":"پرچمداران خیابان","kicker":"قرار پرچم - سمنان","title":"پرچم افتخار","intro":"«به نام آفریدگار آسمان و زمین»\nپرچم، تنها تکه‌ای از پارچه نیست؛ رگ‌برگِ تاریخِ یک ملت است که با خونِ بهترین فرزندان این خاک، بر بامِ شرافت و آزادگی گره خورده است. پرچم ایران، نمادِ استواری دماوند، تپشِ قلبِ میلیون‌ها ایرانی عاشق، و نشانِ اقتدار و سربلندی کشوری است که از دلِ طوفان‌ها، با قامتی راست و استوار عبور کرده است.\nامروز، برافراشته نگه داشتن این درفش کاویانی، تنها یک وظیفه نیست؛ عهدی است میانِ نسل امروز و آرمان‌های بلند این سرزمین. هر ایرانی، به سهمِ خود، یک «پرچمدار» است؛ پرچمدارِ امید، همبستگی و ایستادگی.\nبا ورود به سامانه نوبت‌دهی «رویداد ملی پرچمداران خیابان»، سهم و نوبت خود را برای تجدید این عهد ماندگار ثبت کنید تا دست در دست هم، پرچم پرافتخار ایران اسلامی را همواره بر فراز آسمان این مرز و بوم برافراشته نگه داریم.\nبرای ثبت اطلاعات و دریافت نوبت، لطفاً فرم زیر را تکمیل نمایید:","calendarTitle":"تقویم نوبت‌ها","hoursNote":"ساعت‌های آزاد به وقت سمنان","footer":""}};</script><header><img class="logo" alt="نشان برگزارکننده" src="logo.webp"><div class="brand" id="home" role="link" tabindex="0" title="صفحهٔ اصلی"><b id="orgName">پرچمداران خیابان</b><small id="orgSub">قرار پرچم - سمنان</small></div><button id="account" type="button" hidden>ورود / ثبت‌نام</button><button id="boardBtn" type="button" aria-label="جدول رتبه‌ها" title="جدول رتبه‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="theme" type="button" aria-label="تغییر حالت نمایش"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><img class="iran" alt="پرچم ایران" src="iran.svg"></header><main><aside class="poster"><img class="hero" alt="پرچم در دست مردم سمنان" src="hero.jpg"><div class="caption"><small id="kicker">قرار پرچم - سمنان</small><h1 id="title">پرچم افتخار</h1><div id="intro" class="intro"></div><button type="button" class="more" id="more" aria-expanded="false">ادامهٔ متن</button><button type="button" class="toBook" id="toBook">انتخاب نوبت</button></div></aside><div class="card"><section id="box"></section><p id="msg" role="status"></p></div></main><footer id="footer"></footer><div id="toast" role="status" aria-live="polite"></div><script>
 const themeButton=document.getElementById('theme');
 function applyTheme(theme){
@@ -882,25 +902,62 @@ function adminGuide(){
 
 const tehranToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date());
 const shiftDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
-let reportRange={day:''};
+let reportRange={};
 // گزارش فقط از ۱۱ آذر ۱۴۰۵ تا پایان سال ۱۴۰۵
 const REPORT_FROM='2026-12-02',REPORT_TO='2027-03-20';
 async function adminReport(box){
  const today=tehranToday(),last=today>REPORT_TO?REPORT_TO:today<REPORT_FROM?REPORT_FROM:today;
  const clampD=d=>d<REPORT_FROM?REPORT_FROM:d>REPORT_TO?REPORT_TO:d;
- // فقط روزی که انتخاب شده (یا کل طرح)
+ // تقویم شمسی: انتخاب یک روز یا بازه (از تاریخ تا تاریخ)
  const until=shiftDay(last,30)>REPORT_TO?REPORT_TO:shiftDay(last,30);
- const days=[];for(let d=REPORT_FROM;d<=until;d=shiftDay(d,1))days.push(d);
- let day=reportRange.day||last;if(day!=='all'&&!days.includes(day))day=last;
- const from=day==='all'?REPORT_FROM:day,to=day==='all'?last:day;
- const rg=document.createElement('div');rg.className='abar';box.append(rg);
- const sel=document.createElement('select');sel.setAttribute('aria-label','روز گزارش');
- for(const d of days.slice().reverse())sel.add(new Option((d===today?'امروز، ':d===shiftDay(today,1)?'فردا، ':'')+date(d).split(' سال')[0],d));
- sel.add(new Option('کل طرح (از ۱۱ آذر)','all'));sel.value=day;
- sel.onchange=()=>{reportRange={day:sel.value};manager('report').catch(showErr)};rg.append(sel);
+ let from=reportRange.from||last,to=reportRange.to||from;if(from<REPORT_FROM)from=REPORT_FROM;if(to>until)to=until;if(to<from)to=from;
+ const jf=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
+ const jParts=d=>{const o={};for(const x of jf.formatToParts(new Date(d+'T12:00:00Z')))o[x.type]=x.value;return {y:+o.year,m:+o.month,d:+o.day}};
+ const jMonth=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{timeZone:'UTC',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00Z'));
+ const all=[];for(let d=shiftDay(REPORT_FROM,-40);d<=shiftDay(until,40);d=shiftDay(d,1))all.push(d);
+ const months=[];for(const d of all){const p=jParts(d),k=p.y*100+p.m;if(!months.length||months[months.length-1].k!==k)months.push({k,days:[]});months[months.length-1].days.push(d)}
+ const usable=months.filter(m=>m.days.some(d=>d>=REPORT_FROM&&d<=until));
+ let mi=usable.findIndex(m=>m.days.includes(to));if(mi<0)mi=usable.length-1;
+ let a=from,b=to,picking=false;
+ const cal=document.createElement('div');cal.className='rcal';box.append(cal);
+ const quick=document.createElement('div');quick.className='rquick';cal.append(quick);
+ const mkQ=(t,f,e)=>{const q=document.createElement('button');q.type='button';q.textContent=t;q.onclick=()=>{reportRange={from:f,to:e};manager('report').catch(showErr)};quick.append(q);return q};
+ mkQ('امروز',last,last);mkQ('دیروز',shiftDay(last,-1)<REPORT_FROM?REPORT_FROM:shiftDay(last,-1),shiftDay(last,-1)<REPORT_FROM?REPORT_FROM:shiftDay(last,-1));
+ mkQ('۷ روز اخیر',shiftDay(last,-6)<REPORT_FROM?REPORT_FROM:shiftDay(last,-6),last);mkQ('کل طرح',REPORT_FROM,last);
+ const head=document.createElement('div');head.className='rhead';cal.append(head);
+ const prev=document.createElement('button');prev.type='button';prev.textContent='›';prev.setAttribute('aria-label','ماه قبل');
+ const title=document.createElement('b');
+ const next=document.createElement('button');next.type='button';next.textContent='‹';next.setAttribute('aria-label','ماه بعد');
+ head.append(prev,title,next);
+ const grid=document.createElement('div');grid.className='rgrid';cal.append(grid);
+ const foot=document.createElement('div');foot.className='rfoot';cal.append(foot);
+ const sum=document.createElement('span');foot.append(sum);
+ const go=action(foot,'نمایش گزارش',()=>{reportRange={from:a,to:b};return manager('report')},'primary');
+ const short=d=>date(d).split(' سال')[0];
+ function drawCal(){
+  const m=usable[mi];title.textContent=jMonth(m.days[0]);prev.disabled=mi===0;next.disabled=mi===usable.length-1;
+  grid.replaceChildren();
+  for(const w of ['ش','ی','د','س','چ','پ','ج']){const h=document.createElement('i');h.textContent=w;grid.append(h)}
+  const lead=(new Date(m.days[0]+'T12:00:00Z').getUTCDay()+1)%7;for(let k=0;k<lead;k++)grid.append(document.createElement('span'));
+  for(const d of m.days){
+   const c=document.createElement('button');c.type='button';c.textContent=fa(jParts(d).d);
+   const off=d<REPORT_FROM||d>until;c.disabled=off;
+   if(d===today)c.classList.add('today');
+   if(d>=a&&d<=b)c.classList.add('in');if(d===a)c.classList.add('s');if(d===b)c.classList.add('e');
+   c.onclick=()=>{if(!picking){a=b=d;picking=true}else{if(d<a){b=a;a=d}else b=d;picking=false}drawCal()};
+   grid.append(c);
+  }
+  sum.textContent=a===b?short(a):'از '+short(a)+' تا '+short(b);
+  if(picking)sum.textContent+=' · روز پایان را بزنید';
+ }
+ prev.onclick=()=>{mi--;drawCal()};next.onclick=()=>{mi++;drawCal()};
+ drawCal();
  const r=await call('report',token,from,to);
  const pc=(a,b)=>b?Math.round(100*a/b):0;
- line(box,'گزارش '+(from===to?dayLabel(from):'کل طرح، از '+date(from)+' تا '+date(to)),'h3');
+ line(box,'گزارش '+(from===to?dayLabel(from):'از '+date(from).split(' سال')[0]+' تا '+date(to)),'h3');
+ const acts=document.createElement('div');acts.className='row noprint rexp';box.append(acts);
+ action(acts,'جدول نوبت‌ها (اکسل)',()=>nightXlsx(from,to),'primary');
+ action(acts,'جدول نوبت‌ها (PDF)',()=>nightPdf(from,to),'primary');
  const k=document.createElement('div');k.className='kpis';box.append(k);
  for(const [v,l] of [[pc(r.totals.filled,r.totals.slots)+'%','درصد نوبت‌های پرشده'],[fa(r.totals.filled)+' / '+fa(r.totals.slots),'نوبت پر از کل'],[fa(r.totals.empty),'نوبت خالی'],[fa(r.totals.done),'ساعت پرچمداری انجام‌شده'],[fa(r.totals.participants),'نفر شرکت‌کننده در این بازه'],[fa(r.totals.newUsers),'ثبت‌نام جدید در این بازه'],[fa(r.totals.usersTotal),'کل ثبت‌نام‌شدگان']]){const d=document.createElement('div');line(d,v,'strong');line(d,l,'small');k.append(d)}
  // نمودار ۱: وضعیت هر شب
@@ -933,9 +990,7 @@ async function adminReport(box){
  if(r.top.length){line(box,'بیشترین ساعت در این بازه','h3');const tw2=document.createElement('div');tw2.className='tblwrap';box.append(tw2);const t2=document.createElement('table');t2.className='tbl';tw2.append(t2);
   const h2=t2.insertRow();for(const h of ['نام','کد','رزرو','انجام‌شده']){const th=document.createElement('th');th.textContent=h;h2.append(th)}
   for(const x of r.top){const tr=t2.insertRow();for(const v of [x.name,x.code,fa(x.booked),fa(x.done)])tr.insertCell().textContent=v}}
- const acts=document.createElement('div');acts.className='row noprint';box.append(acts);
- action(acts,'جدول نوبت‌ها (اکسل)',()=>nightXlsx(from,to),'primary');
- action(acts,'جدول نوبت‌ها (PDF)',()=>nightPdf(from,to),'primary');
+
 }
 /* ---------- خروجی اکسل کامل (داشبورد + ثبت‌نام‌کنندگان + نوبت‌ها) ---------- */
 function loadXlsx_(){
