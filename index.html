@@ -745,10 +745,12 @@ function adminTabs(active){
   const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(k===active));b.onclick=()=>manager(k).catch(showErr);row.append(b)}
  return row
 }
+let mgrSeq=0;
 async function manager(tab='book'){
+ const seq=++mgrSeq;
  setTimeout(()=>{try{if(!localStorage.getItem('parcham-admin-guide')){localStorage.setItem('parcham-admin-guide','1');adminGuide()}}catch(e){}},400);
  view('<h2>پنل مسئول</h2>');line(el('box'),'وارد شده با '+me).className='who';el('box').append(adminTabs(tab));
- const box=el('box');
+ const box=document.createElement('div');
  if(tab==='book')await adminBook(box);
  else if(tab==='people')await adminPeople(box);
  else if(tab==='report')await adminReport(box);
@@ -756,7 +758,8 @@ async function manager(tab='book'){
  else if(tab==='texts')adminTexts(box);
  else if(tab==='admins')await adminUsers(box);
  action(box,'راهنمای پنل',()=>adminGuide());
- action(box,'خروج از پنل',async()=>{try{await call('adminLogout',token)}catch(e){}forget();admin()},'ghost')
+ action(box,'خروج از پنل',async()=>{try{await call('adminLogout',token)}catch(e){}forget();admin()},'ghost');
+ if(seq===mgrSeq)el('box').append(box);
 }
 /* ---------- پنجرهٔ کوچک (مودال) ---------- */
 function modal(title,build){
@@ -879,29 +882,29 @@ function adminGuide(){
 
 const tehranToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date());
 const shiftDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
-let reportRange={preset:'week'};
+let reportRange={day:''};
 // گزارش فقط از ۱۱ آذر ۱۴۰۵ تا پایان سال ۱۴۰۵
 const REPORT_FROM='2026-12-02',REPORT_TO='2027-03-20';
 async function adminReport(box){
  const today=tehranToday(),last=today>REPORT_TO?REPORT_TO:today<REPORT_FROM?REPORT_FROM:today;
  const clampD=d=>d<REPORT_FROM?REPORT_FROM:d>REPORT_TO?REPORT_TO:d;
- const presets=[['today','امروز',last,last],['week','۷ روز اخیر',clampD(shiftDay(last,-6)),last],['month','ماه اخیر',clampD(shiftDay(last,-29)),last],['all','کل طرح',REPORT_FROM,last]];
- const pr=document.createElement('div');pr.className='presets';box.append(pr);
- for(const [k,t,f,to] of presets){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(reportRange.preset===k));b.onclick=()=>{reportRange={preset:k,from:f,to};manager('report').catch(showErr)};pr.append(b)}
- const p=presets.find(x=>x[0]===reportRange.preset);let from=clampD(p?p[2]:reportRange.from),to=clampD(p?p[3]:reportRange.to);if(to<from)to=from;
- // بازهٔ دلخواه
- const days=[];for(let d=REPORT_FROM;d<=REPORT_TO;d=shiftDay(d,1))days.push(d);
- const rg=document.createElement('div');rg.className='range';box.append(rg);
- const mk=(label,val)=>{const l=document.createElement('label');l.textContent=label;const sel=document.createElement('select');for(const d of days)sel.add(new Option(date(d).split(' سال')[0],d));sel.value=val;l.append(sel);rg.append(l);return sel};
- const sf=mk('از شب',from<days[0]?days[0]:from),st=mk('تا شب',to);
- action(rg,'نمایش',()=>{reportRange={preset:'custom',from:sf.value,to:st.value};return manager('report')},'primary');
+ // فقط روزی که انتخاب شده (یا کل طرح)
+ const until=shiftDay(last,30)>REPORT_TO?REPORT_TO:shiftDay(last,30);
+ const days=[];for(let d=REPORT_FROM;d<=until;d=shiftDay(d,1))days.push(d);
+ let day=reportRange.day||last;if(day!=='all'&&!days.includes(day))day=last;
+ const from=day==='all'?REPORT_FROM:day,to=day==='all'?last:day;
+ const rg=document.createElement('div');rg.className='abar';box.append(rg);
+ const sel=document.createElement('select');sel.setAttribute('aria-label','روز گزارش');
+ for(const d of days.slice().reverse())sel.add(new Option((d===today?'امروز، ':d===shiftDay(today,1)?'فردا، ':'')+date(d).split(' سال')[0],d));
+ sel.add(new Option('کل طرح (از ۱۱ آذر)','all'));sel.value=day;
+ sel.onchange=()=>{reportRange={day:sel.value};manager('report').catch(showErr)};rg.append(sel);
  const r=await call('report',token,from,to);
  const pc=(a,b)=>b?Math.round(100*a/b):0;
- line(box,'گزارش '+(from===to?'شب '+date(from):'از '+date(from)+' تا '+date(to)),'h3');
+ line(box,'گزارش '+(from===to?dayLabel(from):'کل طرح، از '+date(from)+' تا '+date(to)),'h3');
  const k=document.createElement('div');k.className='kpis';box.append(k);
- for(const [v,l] of [[pc(r.totals.filled,r.totals.slots)+'%','درصد ساعت‌های پرشده'],[fa(r.totals.filled)+' / '+fa(r.totals.slots),'ساعت پر از کل'],[fa(r.totals.empty),'ساعت خالی'],[fa(r.totals.done),'ساعت پرچمداری انجام‌شده'],[fa(r.totals.participants),'نفر شرکت‌کننده در این بازه'],[fa(r.totals.newUsers),'ثبت‌نام جدید در این بازه'],[fa(r.totals.usersTotal),'کل ثبت‌نام‌شدگان']]){const d=document.createElement('div');line(d,v,'strong');line(d,l,'small');k.append(d)}
+ for(const [v,l] of [[pc(r.totals.filled,r.totals.slots)+'%','درصد نوبت‌های پرشده'],[fa(r.totals.filled)+' / '+fa(r.totals.slots),'نوبت پر از کل'],[fa(r.totals.empty),'نوبت خالی'],[fa(r.totals.done),'ساعت پرچمداری انجام‌شده'],[fa(r.totals.participants),'نفر شرکت‌کننده در این بازه'],[fa(r.totals.newUsers),'ثبت‌نام جدید در این بازه'],[fa(r.totals.usersTotal),'کل ثبت‌نام‌شدگان']]){const d=document.createElement('div');line(d,v,'strong');line(d,l,'small');k.append(d)}
  // نمودار ۱: وضعیت هر شب
- line(box,'وضعیت ساعت‌ها در هر شب','h3');
+ line(box,'وضعیت نوبت‌ها در هر روز','h3');
  const lg=document.createElement('div');lg.className='legend';lg.innerHTML='<span class="c-fill"><i></i>پر</span><span class="c-empty"><i></i>خالی</span>';box.append(lg);
  const c1=document.createElement('div');c1.className='chart';box.append(c1);
  for(const n of r.nights){const row=document.createElement('div');row.className='hbar';row.title=date(n.night)+' — پر: '+n.filled+'، خالی: '+(n.slots-n.filled)+'، افراد: '+n.people;
@@ -910,7 +913,7 @@ async function adminReport(box){
   if(n.slots){const a=document.createElement('span');a.className='c-fill';a.style.width=(100*n.filled/n.slots)+'%';const b=document.createElement('span');b.className='c-empty';b.style.width=(100*(n.slots-n.filled)/n.slots)+'%';if(n.filled)tr.append(a);if(n.slots-n.filled)tr.append(b)}
   const v=document.createElement('b');v.textContent=n.filled+'/'+n.slots;row.append(lab,tr,v);c1.append(row)}
  // نمودار ۲: درصد پر شدن هر ساعت
- line(box,'کدام ساعت‌ها کمتر پر می‌شوند؟','h3');
+ line(box,'کدام نوبت‌ها کمتر پر می‌شوند؟','h3');
  const c2=document.createElement('div');c2.className='chart';box.append(c2);
  for(const h of r.byHour){const row=document.createElement('div');row.className='hbar';row.title='ساعت '+h.hour+' — '+h.filled+' از '+h.slots+' پر';
   const lab=document.createElement('span');lab.textContent='ساعت '+h.hour;const tr=document.createElement('span');tr.className='track';const a=document.createElement('span');a.className='c-fill';a.style.width=pc(h.filled,h.slots)+'%';if(h.filled)tr.append(a);
@@ -921,7 +924,7 @@ async function adminReport(box){
   const ax=document.createElement('div');ax.className='axis';const a1=document.createElement('span');a1.textContent=date(r.joins[0].day).split(' سال')[0];const a2=document.createElement('span');a2.textContent=date(r.joins[r.joins.length-1].day).split(' سال')[0];ax.append(a1,a2);box.append(ax);
   if(r.totals.unknownJoin)line(box,fa(r.totals.unknownJoin)+' نفر پیش از نسخهٔ جدید ثبت‌نام کرده‌اند و تاریخ ثبت‌نامشان مشخص نیست.').className='note'}
  // جدول
- line(box,'جدول شب‌ها','h3');
+ line(box,'جدول روزها','h3');
  const tw=document.createElement('div');tw.className='tblwrap';box.append(tw);
  const tb=document.createElement('table');tb.className='tbl';tw.append(tb);
  const tr0=tb.insertRow();for(const h of ['شب','پر','خالی','درصد','افراد','انجام‌شده']){const th=document.createElement('th');th.textContent=h;tr0.append(th)}
@@ -947,7 +950,7 @@ async function exportXlsx(from,to){
   ['شاخص','مقدار'],
   ['کل ساعت‌ها',r.totals.slots],['ساعت‌های پر',r.totals.filled],['ساعت‌های خالی',r.totals.empty],['درصد پر شدن',pc(r.totals.filled,r.totals.slots)+'٪'],
   ['ساعت‌های انجام‌شده',r.totals.done],['شرکت‌کنندگان در بازه',r.totals.participants],['کل ثبت‌نام‌شدگان',r.totals.usersTotal],['ثبت‌نام جدید در بازه',r.totals.newUsers],[],
-  ['به تفکیک شب'],['شب','تاریخ میلادی','ساعت پر','ساعت خالی','درصد پر','تعداد افراد','ساعت انجام‌شده']]
+  ['به تفکیک شب'],['شب','تاریخ میلادی','ساعت پر','نوبت خالی','درصد پر','تعداد افراد','ساعت انجام‌شده']]
   .concat(r.nights.map(n=>[date(n.night),n.night,n.filled,n.slots-n.filled,pc(n.filled,n.slots)+'٪',n.people,n.done]))
   .concat([[],['به تفکیک ساعت'],['ساعت','پر','کل','درصد پر']],r.byHour.map(x=>[x.hour,x.filled,x.slots,pc(x.filled,x.slots)+'٪']))
   .concat([[],['ثبت‌نام روزانه'],['روز','تعداد']],r.joins.map(x=>[date(x.day),x.count]))
